@@ -1,20 +1,20 @@
 package malick.devweb.sett_back.entity;
 
-
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-import malick.devweb.sett_back.core.enums.TypeNotification;
 import malick.devweb.sett_back.entity.enums.*;
 
 @Entity
 @Table(name = "notifications")
 @Getter
-@NoArgsConstructor // OBLIGATOIRE pour JPA
+@Setter // AJOUTEZ SETTER
+@NoArgsConstructor
 @AllArgsConstructor
 public class Notification {
 
@@ -29,11 +29,14 @@ public class Notification {
   // TYPE & CIBLE
   // =========================
   @Enumerated(EnumType.STRING)
-  @Column(nullable = false, length = 50)
+  @Column(name = "type_notification", nullable = false, length = 50)
   private TypeNotification type;
 
-  @Column(nullable = false, length = 255)
-  private String destinataire;
+  @Column(name = "destinataire_id", length = 100)
+  private String destinataireId; // Email, téléphone ou UUID utilisateur
+
+  @Column(name = "destinataire_type", length = 20)
+  private String destinataireType; // Pour filtrage: CLIENT, AGENT, etc.
 
   @Column(length = 200)
   private String sujet;
@@ -100,9 +103,15 @@ public class Notification {
   @PrePersist
   protected void onCreate() {
     this.dateCreation = LocalDateTime.now();
-    this.statut = StatutNotification.EN_ATTENTE;
-    this.priorite = PrioriteNotification.NORMALE;
-    this.tentativesEnvoi = 0;
+    if (this.statut == null) {
+      this.statut = StatutNotification.EN_ATTENTE;
+    }
+    if (this.priorite == null) {
+      this.priorite = PrioriteNotification.NORMALE;
+    }
+    if (this.tentativesEnvoi == null) {
+      this.tentativesEnvoi = 0;
+    }
   }
 
   // =========================
@@ -110,11 +119,27 @@ public class Notification {
   // =========================
   public Notification(
       TypeNotification type,
-      String destinataire,
+      String destinataireId,
+      String destinataireType,
       String sujet,
       String contenu) {
     this.type = type;
-    this.destinataire = destinataire;
+    this.destinataireId = destinataireId;
+    this.destinataireType = destinataireType;
+    this.sujet = sujet;
+    this.contenu = contenu;
+    this.statut = StatutNotification.EN_ATTENTE;
+    this.priorite = PrioriteNotification.NORMALE;
+    this.tentativesEnvoi = 0;
+  }
+
+  public Notification(
+      TypeNotification type,
+      String destinataireId,
+      String sujet,
+      String contenu) {
+    this.type = type;
+    this.destinataireId = destinataireId;
     this.sujet = sujet;
     this.contenu = contenu;
     this.statut = StatutNotification.EN_ATTENTE;
@@ -151,5 +176,25 @@ public class Notification {
     if (peutEtreReenvoyee()) {
       this.statut = StatutNotification.EN_ATTENTE;
     }
+  }
+
+  public boolean estValidePourEnvoi() {
+    return statut == StatutNotification.EN_ATTENTE
+        && destinataireId != null
+        && !destinataireId.trim().isEmpty()
+        && contenu != null
+        && !contenu.trim().isEmpty();
+  }
+
+  public void definirDestinataireClient(Client client) {
+    this.client = client;
+    this.destinataireId = client.getEmail() != null ? client.getEmail() : client.getNumeroTelephone();
+    this.destinataireType = "CLIENT";
+  }
+
+  public void definirDestinataireAgent(Agent agent) {
+    this.agent = agent;
+    this.destinataireId = agent.getEmail() != null ? agent.getEmail() : agent.getNumeroTelephone();
+    this.destinataireType = "AGENT";
   }
 }

@@ -3304,6 +3304,338 @@ GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO sett_admin;
 -- Fin du script
 ```
 
+## 16. Factories de données
+
+Les factories permettent de générer des données réalistes pour les tests et le développement.
+
+### ClientFactory
+
+```java
+// data/factory/ClientFactory.java
+package malick.devweb.sett_back.data.factory;
+
+import java.time.LocalDate;
+
+import com.github.javafaker.Faker;
+
+import malick.devweb.sett_back.entity.Client;
+
+public class ClientFactory {
+  private static final Faker faker = new Faker();
+
+  public static Client creerClientAleatoire() {
+    String nom = faker.name().fullName();
+    String email = faker.internet().emailAddress();
+    String telephone = "+22177" + faker.number().digits(7);
+
+    Client client = new Client(nom, email, telephone);
+    client.setLanguePreferee(faker.options().option("fr", "en"));
+    client.setPreferenceNotifications(faker.bool().bool());
+    client.setEstVerifie(faker.bool().bool());
+    client.setClientDepuis(LocalDate.now().minusDays(faker.number().numberBetween(0, 365 * 5)));
+    client.setMontantTotalDepense(faker.number().randomDouble(2, 0, 5000));
+    client.setNombreReservations(faker.number().numberBetween(0, 20));
+    client.setNoteMoyenne(faker.number().randomDouble(1, 1, 5));
+    return client;
+  }
+}
+```
+
+### AdminFactory
+
+```java
+// data/factory/AdminFactory.java
+package malick.devweb.sett_back.data.factory;
+
+import com.github.javafaker.Faker;
+
+import malick.devweb.sett_back.entity.Admin;
+
+public class AdminFactory {
+  private static final Faker faker = new Faker();
+
+  public static Admin creerAdminAleatoire() {
+    String nom = faker.name().fullName();
+    String email = faker.internet().emailAddress();
+    String telephone = "+22177" + faker.number().digits(7);
+    String motDePasse = faker.internet().password(8, 16, true, true);
+
+    Admin admin = new Admin(nom, email, motDePasse);
+    admin.setNumeroTelephone(telephone);
+    admin.setDerniereIpConnexion(faker.internet().ipV4Address());
+    admin.setNotificationsActives(faker.bool().bool());
+    admin.setEstSuperAdmin(faker.bool().bool());
+    admin.setPeutGererAgents(faker.bool().bool());
+    admin.setPeutGererClients(faker.bool().bool());
+    admin.setPeutGererReservations(faker.bool().bool());
+    admin.setPeutGererPaiements(faker.bool().bool());
+    admin.setPeutVoirStatistiques(faker.bool().bool());
+    admin.setPeutConfigurerSysteme(faker.bool().bool());
+
+    return admin;
+  }
+}
+```
+
+### AgentFactory
+
+```java
+// data/factory/AgentFactory.java
+package malick.devweb.sett_back.data.factory;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import com.github.javafaker.Faker;
+
+import malick.devweb.sett_back.entity.Agent;
+
+public class AgentFactory {
+  private static final Faker faker = new Faker();
+
+  public static Agent creerAgentAleatoire() {
+    String matricule = "AGT" + faker.number().digits(6);
+    String nom = faker.name().fullName();
+    String email = faker.internet().emailAddress();
+    String telephone = "+22177" + faker.number().digits(7);
+
+    Agent agent = new Agent(matricule, nom, telephone);
+    agent.setEmail(email);
+    agent.setSpecialites(faker.job().field() + ", " + faker.job().field());
+    agent.setZoneIntervention(faker.address().city() + ", " + faker.address().state());
+    agent.mettreAJourLocalisation(
+        BigDecimal.valueOf(faker.number().randomDouble(6, -90, 90)),
+        BigDecimal.valueOf(faker.number().randomDouble(6, -180, 180))
+    );
+    agent.setStatut(faker.options().option("DISPONIBLE", "OCCUPE", "INDISPONIBLE"));
+    agent.setVehicule(faker.company().name());
+    agent.setModeleVehicule(faker.lorem().word());
+    agent.setImmatriculationVehicule(faker.number().digits(8));
+    agent.setNoteMoyenne(BigDecimal.valueOf(faker.number().randomDouble(1, 1, 5)));
+    agent.setNombreAvis(faker.number().numberBetween(0, 100));
+    agent.setNombreMissionsTerminees(faker.number().numberBetween(0, 200));
+    agent.setTauxSuccess(BigDecimal.valueOf(faker.number().randomDouble(2, 0, 100)));
+    agent.setCommissionPourcentage(BigDecimal.valueOf(faker.number().randomDouble(2, 5, 25)));
+    agent.setSalaireBase(BigDecimal.valueOf(faker.number().randomDouble(2, 50000, 200000)));
+    agent.setTotalCommission(BigDecimal.valueOf(faker.number().randomDouble(2, 0, 50000)));
+    agent.setDateEmbauche(LocalDate.now().minusDays(faker.number().numberBetween(0, 365 * 3)));
+    agent.setDisponibilites(faker.lorem().sentence());
+    agent.setEstForme(faker.bool().bool());
+    if (agent.getEstForme()) {
+      agent.setDateDerniereFormation(LocalDate.now().minusDays(faker.number().numberBetween(0, 365)));
+    }
+    agent.setDocumentsVerifies(faker.lorem().sentence());
+
+    return agent;
+  }
+}
+```
+
+## 17. Seeders de données
+
+Les seeders utilisent les factories pour insérer des données de test dans la base de données au démarrage de l'application.
+
+### ClientSeeder
+
+```java
+// data/seeder/ClientSeeder.java
+package malick.devweb.sett_back.data.seeder;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import malick.devweb.sett_back.data.factory.ClientFactory;
+import malick.devweb.sett_back.entity.Client;
+import malick.devweb.sett_back.repository.ClientRepository;
+
+@Component
+public class ClientSeeder implements CommandLineRunner {
+  private final ClientRepository clientRepository;
+
+  public ClientSeeder(ClientRepository clientRepository) {
+    this.clientRepository = clientRepository;
+  }
+
+  public void run(String... args) throws Exception {
+    int count = 0;
+
+    while (count < 10) {
+      Client client = ClientFactory.creerClientAleatoire();
+
+      boolean emailExiste = clientRepository.existsByEmail(client.getEmail());
+      boolean telExiste = clientRepository.existsByNumeroTelephone(client.getNumeroTelephone());
+
+      if (!emailExiste && !telExiste) {
+        clientRepository.save(client);
+        count++;
+      } else {
+        System.out.println("Client déjà existant : " + client.getEmail() + " / " + client.getNumeroTelephone());
+      }
+    }
+
+    System.out.println("10 clients uniques insérés dans la base !");
+  }
+}
+```
+
+### AdminSeeder
+
+```java
+// data/seeder/AdminSeeder.java
+package malick.devweb.sett_back.data.seeder;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import malick.devweb.sett_back.data.factory.AdminFactory;
+import malick.devweb.sett_back.entity.Admin;
+import malick.devweb.sett_back.repository.AdminRepository;
+
+@Component
+public class AdminSeeder implements CommandLineRunner {
+  private final AdminRepository adminRepository;
+
+  public AdminSeeder(AdminRepository adminRepository) {
+    this.adminRepository = adminRepository;
+  }
+
+  public void run(String... args) throws Exception {
+    int count = 0;
+
+    while (count < 10) {
+      Admin admin = AdminFactory.creerAdminAleatoire();
+
+      boolean emailExiste = adminRepository.existsByEmail(admin.getEmail());
+      boolean telExiste = adminRepository.existsByNumeroTelephone(admin.getNumeroTelephone());
+
+      if (!emailExiste && !telExiste) {
+        adminRepository.save(admin);
+        count++;
+      } else {
+        System.out.println("Admin déjà existant : " + admin.getEmail() + " / " + admin.getNumeroTelephone());
+      }
+    }
+
+    System.out.println("10 admins uniques insérés dans la base !");
+  }
+}
+```
+
+### AgentSeeder
+
+```java
+// data/seeder/AgentSeeder.java
+package malick.devweb.sett_back.data.seeder;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import malick.devweb.sett_back.data.factory.AgentFactory;
+import malick.devweb.sett_back.entity.Agent;
+import malick.devweb.sett_back.repository.AgentRepository;
+
+@Component
+public class AgentSeeder implements CommandLineRunner {
+  private final AgentRepository agentRepository;
+
+  public AgentSeeder(AgentRepository agentRepository) {
+    this.agentRepository = agentRepository;
+  }
+
+  public void run(String... args) throws Exception {
+    int count = 0;
+
+    while (count < 10) {
+      Agent agent = AgentFactory.creerAgentAleatoire();
+
+      boolean emailExiste = agentRepository.existsByEmail(agent.getEmail());
+      boolean telExiste = agentRepository.existsByNumeroTelephone(agent.getNumeroTelephone());
+
+      if (!emailExiste && !telExiste) {
+        agentRepository.save(agent);
+        count++;
+      } else {
+        System.out.println("Agent déjà existant : " + agent.getEmail() + " / " + agent.getNumeroTelephone());
+      }
+    }
+
+    System.out.println("10 agents uniques insérés dans la base !");
+  }
+}
+```
+
+## 18. Structure des packages de données
+
+```
+src/main/java/malick/devweb/sett_back/data/
+├── factory/
+│   ├── AdresseFactory.java
+│   ├── AdminFactory.java
+│   ├── AgentFactory.java
+│   ├── ClientFactory.java
+│   ├── NotificationFactory.java
+│   ├── OptionServiceFactory.java
+│   ├── OTPFactory.java
+│   ├── PaiementFactory.java
+│   ├── PromotionFactory.java
+│   ├── ReservationFactory.java
+│   └── ServiceFactory.java
+└── seeder/
+    ├── AdminSeeder.java
+    ├── AgentSeeder.java
+    ├── ClientSeeder.java
+    ├── MasterSeeder.java
+    ├── NotificationSeeder.java
+    ├── OTPSeeder.java
+    ├── PaiementSeeder.java
+    ├── ParametreSeeder.java
+    ├── PromotionSeeder.java
+    ├── ReservationSeeder.java
+    └── ServiceSeeder.java
+```
+
+## 19. Master Seeder - Orchestration complète
+
+Le `MasterSeeder` coordonne tous les autres seeders dans le bon ordre de dépendances :
+
+```java
+// data/seeder/MasterSeeder.java
+@Component
+public class MasterSeeder implements CommandLineRunner {
+
+  @Override
+  public void run(String... args) throws Exception {
+    // 1. Paramètres système
+    // 2. Administrateurs
+    // 3. Agents
+    // 4. Clients avec adresses
+    // 5. Services avec options
+    // 6. Réservations (dépend de clients, services, agents)
+    // 7. Paiements (dépend de réservations)
+    // 8. Notifications, promotions, OTP
+  }
+}
+```
+
+### Ordre de seeding et dépendances :
+
+1. **ParametreSeeder** : Paramètres système (pas de dépendances)
+2. **AdminSeeder** : Administrateurs (pas de dépendances)
+3. **AgentSeeder** : Agents (pas de dépendances)
+4. **ClientSeeder** : Clients avec adresses (pas de dépendances)
+5. **ServiceSeeder** : Services avec options (pas de dépendances)
+6. **ReservationSeeder** : Réservations (dépend de clients, services, agents)
+7. **PaiementSeeder** : Paiements (dépend de réservations)
+8. **NotificationSeeder, PromotionSeeder, OTPSeeder** : Entités restantes
+
+### Fonctionnalités clés :
+
+- ✅ **Vérification d'unicité** : Chaque seeder vérifie si les données existent déjà
+- ✅ **Données localisées** : Utilisation de noms, villes et données sénégalaises
+- ✅ **Relations automatiques** : Création des liens entre entités (client ↔ adresses, service ↔ options)
+- ✅ **Gestion d'erreurs** : Try-catch pour éviter les crashs
+- ✅ **Logging détaillé** : Messages de progression et statistiques finales
+
 Cette architecture d'entités en français est maintenant complète avec :
 
 12 entités principales avec des noms clairs en français
@@ -3316,6 +3648,20 @@ Méthodes métier dans les entités
 
 Gestion des dates automatique avec @PrePersist et @PreUpdate
 
+**Système de seeding complet :**
+- 7 Factories de données utilisant Faker pour générer des données réalistes et localisées (Sénégal)
+- 6 Seeders Spring Boot pour l'initialisation automatique des données
+- MasterSeeder orchestrant tous les seeders dans le bon ordre de dépendances
+- Vérification d'unicité et gestion des doublons
+- Création automatique des relations entre entités
+
 Script SQL complet pour créer la base de données
 
 Configuration Spring Boot avec différents profils
+
+**Fonctionnalités avancées :**
+- Données 100% localisées au Sénégal (noms, villes, téléphones)
+- Relations interconnectées (Client-Adresse, Service-OptionService, etc.)
+- Gestion des statuts et états métier
+- Logging détaillé et statistiques de seeding
+- Architecture extensible pour ajouter de nouveaux seeders

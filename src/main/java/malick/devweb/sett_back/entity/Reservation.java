@@ -21,7 +21,7 @@ public class Reservation {
 
   @Id
   @GeneratedValue
-  @Column(columnDefinition = "UUID", updatable = false, nullable = false)
+  @Column(name = "id", updatable = false, nullable = false, columnDefinition = "uuid")
   private UUID id;
 
   @Column(name = "numero_reservation", unique = true, length = 20)

@@ -25,7 +25,8 @@ import java.util.UUID;
 public abstract class UtilisateurAbstrait {
 
   @Id
-  @GeneratedValue(strategy = GenerationType.UUID)
+  @GeneratedValue
+  @Column(name = "id", updatable = false, nullable = false, columnDefinition = "uuid")
   private UUID id;
 
   @NotBlank(message = "Le nom complet est obligatoire")

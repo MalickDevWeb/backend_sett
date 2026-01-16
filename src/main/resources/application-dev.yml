@@ -7,17 +7,21 @@ spring:
     hibernate:
       ddl-auto: update
       show-sql: true
-
+  devtools:
+    restart:
+      enabled: false
+  security:
+    jwt:
+      secret: VotreCleSecreteSuperSecure1234567890!@#$%^&*()
+      expiration-ms: 86400000 # 24 heures
+      refresh-expiration-ms: 604800000 # 7 jours
 
 server:
   port: 8099
 
-─ 
-│   ├── Address.java
-│   ├── Service.java
-│   ├── Booking.java
-│   ├── Agent.java
-│   ├── Payment.java
-│   ├── Admin.java
-│   ├── Setting.java
-│   └── Promotion.java
+logging:
+  level:
+    root: INFO
+    malick.devweb.sett_back: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG

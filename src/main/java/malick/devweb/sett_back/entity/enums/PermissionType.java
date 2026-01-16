@@ -1,6 +1,6 @@
 package malick.devweb.sett_back.entity.enums;
 
-public enum PermissionEnum {
+public enum PermissionType {
   CREER_UTILISATEUR,
   MODIFIER_UTILISATEUR,
   SUPPRIMER_UTILISATEUR,

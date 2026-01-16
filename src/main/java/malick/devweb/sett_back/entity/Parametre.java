@@ -17,7 +17,7 @@ public class Parametre {
 
     @Id
     @GeneratedValue
-    @Column(columnDefinition = "UUID", nullable = false, updatable = false)
+    @Column(name = "id", updatable = false, nullable = false, columnDefinition = "uuid")
     private UUID id;
 
     @Column(name = "cle", nullable = false, unique = true, length = 100)

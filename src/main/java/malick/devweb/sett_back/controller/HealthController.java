@@ -11,8 +11,9 @@ public class HealthController {
 
   @GetMapping
   public Map<String, String> health() {
+    System.out.println("RELOAD TEST " + System.nanoTime());
     return Map.of(
         "status", "UP",
-        "message", "API is running");
+        "message", "API i=ddddddddds running "+ System.nanoTime());
   }
 }
