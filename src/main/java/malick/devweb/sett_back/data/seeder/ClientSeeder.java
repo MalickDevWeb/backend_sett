@@ -1,6 +1,7 @@
 package malick.devweb.sett_back.data.seeder;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import malick.devweb.sett_back.data.factory.AdresseFactory;
@@ -10,6 +11,7 @@ import malick.devweb.sett_back.entity.Client;
 import malick.devweb.sett_back.repository.ClientRepository;
 
 @Component
+@ConditionalOnProperty(value = "app.seeding.enabled", havingValue = "true", matchIfMissing = true)
 public class ClientSeeder implements CommandLineRunner {
 
   private final ClientRepository clientRepository;

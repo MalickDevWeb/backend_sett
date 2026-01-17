@@ -9,7 +9,9 @@ import lombok.Data;
 public class RequeteAuthentification {
 
   @NotBlank(message = "L'identifiant est obligatoire (email ou numéro de téléphone)")
-  @Schema(description = "Email ou numéro de téléphone de l'utilisateur", example = "test@example.com", required = true)
+  @Schema(description = "Identifiant de connexion : email (format: user@domain.com) OU numéro de téléphone sénégalais (format: +221XXXXXXXXX)",
+          example = "+221771234567",
+          required = true)
   private String identifiant;
 
   @NotBlank(message = "Le code OTP est obligatoire")

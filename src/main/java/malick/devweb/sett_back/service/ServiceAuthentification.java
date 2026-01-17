@@ -3,10 +3,19 @@ package malick.devweb.sett_back.service;
 import malick.devweb.sett_back.core.abstractClasse.UtilisateurAbstrait;
 import malick.devweb.sett_back.dto.reponses.ReponseAuthentification;
 import malick.devweb.sett_back.dto.requetes.RequeteAuthentification;
+import malick.devweb.sett_back.dto.requetes.RequeteInitAuthentification;
+import malick.devweb.sett_back.entity.Admin;
+import malick.devweb.sett_back.entity.Agent;
+import malick.devweb.sett_back.entity.Client;
 import malick.devweb.sett_back.entity.OTP;
+import malick.devweb.sett_back.entity.RoleUtilisateur;
+import malick.devweb.sett_back.entity.enums.RoleUtilisateurEnum;
+import malick.devweb.sett_back.evens.EvenementOtpEnvoye;
 import malick.devweb.sett_back.exception.ExceptionAuthentification;
 import malick.devweb.sett_back.exception.ExceptionRessourceNonTrouvee;
+import malick.devweb.sett_back.repository.ClientRepository;
 import malick.devweb.sett_back.repository.OTPRepository;
+import malick.devweb.sett_back.repository.RoleUtilisateurRepository;
 import malick.devweb.sett_back.repository.UtilisateurRepository;
 import malick.devweb.sett_back.security.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +24,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,6 +49,18 @@ public class ServiceAuthentification {
   @Autowired
   private JwtUtil jwtUtil;
 
+  @Autowired
+  private ClientRepository clientRepository;
+
+  @Autowired
+  private RoleUtilisateurRepository roleUtilisateurRepository;
+
+  @Autowired
+  private ServiceOTP serviceOTP;
+
+  @Autowired
+  private ApplicationEventPublisher eventPublisher;
+
   /**
    * Trouve un utilisateur par email ou numéro de téléphone
    */
@@ -53,17 +75,139 @@ public class ServiceAuthentification {
   }
 
   /**
+   * Initialise l'authentification (inscription ou connexion)
+   * Envoie un OTP selon que l'utilisateur existe ou non
+   */
+  @Transactional
+  public String initialiserAuthentification(RequeteInitAuthentification requete) {
+    String identifiant = requete.getIdentifiant();
+
+    // Vérifier si l'utilisateur existe déjà
+    Optional<UtilisateurAbstrait> utilisateurExistant = findUtilisateurByIdentifiant(identifiant);
+
+    if (utilisateurExistant.isPresent()) {
+      // Utilisateur existe : envoyer OTP pour connexion
+      UtilisateurAbstrait utilisateur = utilisateurExistant.get();
+      String codeOtp = serviceOTP.envoyerOTP(utilisateur.getNumeroTelephone(), "CONNEXION");
+
+      // Publier l'événement d'envoi d'OTP
+      eventPublisher.publishEvent(new EvenementOtpEnvoye(
+          utilisateur.getNumeroTelephone(),
+          codeOtp,
+          "CONNEXION"));
+
+      return "OTP envoyé pour connexion à votre compte existant";
+    } else {
+      // Utilisateur n'existe pas : envoyer OTP pour inscription
+      // Pour l'inscription, on utilise directement l'identifiant fourni
+      String numeroTelephone;
+      String email = null;
+
+      if (requete.isEmail()) {
+        // Si c'est un email, on ne peut pas envoyer SMS, donc on utilise un numéro
+        // temporaire
+        // En production, il faudrait demander le numéro de téléphone séparément
+        numeroTelephone = "+221771234567"; // Numéro temporaire pour les tests
+        email = identifiant;
+      } else {
+        numeroTelephone = identifiant;
+      }
+
+      String codeOtp = serviceOTP.envoyerOTP(numeroTelephone, "INSCRIPTION");
+
+      // Publier l'événement d'envoi d'OTP
+      eventPublisher.publishEvent(new EvenementOtpEnvoye(
+          numeroTelephone,
+          codeOtp,
+          "INSCRIPTION"));
+
+      return "OTP envoyé pour créer votre nouveau compte";
+    }
+  }
+
+  /**
+   * Crée automatiquement un client lors de l'inscription
+   */
+  private Client creerClientAutomatiquement(String identifiant) {
+    Client client;
+
+    if (identifiant.contains("@")) {
+      // C'est un email : générer un numéro de téléphone temporaire
+      String numeroTelephone;
+      do {
+        numeroTelephone = "+22177" + String.format("%07d", (int) (Math.random() * 10000000));
+      } while (clientRepository.existsByNumeroTelephone(numeroTelephone));
+
+      client = new Client("Utilisateur", identifiant, numeroTelephone);
+    } else {
+      // C'est un numéro de téléphone : générer un email temporaire
+      String email;
+      do {
+        email = "user" + String.format("%06d", (int) (Math.random() * 1000000)) + "@temp.sett.sn";
+      } while (utilisateurRepository.findByEmail(email).isPresent());
+
+      client = new Client("Utilisateur", email, identifiant);
+    }
+
+    client.verifierCompte(); // Marquer comme vérifié car l'OTP a été validé
+
+    // Assigner le rôle CLIENT
+    RoleUtilisateur roleClient = roleUtilisateurRepository.findByRole(RoleUtilisateurEnum.CLIENT)
+        .orElseThrow(() -> new RuntimeException("Rôle CLIENT non trouvé"));
+    client.ajouterRole(roleClient);
+
+    return clientRepository.save(client);
+  }
+
+  /**
+   * Assigne un rôle par défaut à un utilisateur s'il n'en a pas
+   */
+  private void assignerRoleParDefaut(UtilisateurAbstrait utilisateur) {
+    if (utilisateur.getRoles().isEmpty()) {
+      RoleUtilisateur roleParDefaut;
+
+      // Déterminer le rôle selon le type d'utilisateur
+      if (utilisateur instanceof Client) {
+        roleParDefaut = roleUtilisateurRepository.findByRole(RoleUtilisateurEnum.CLIENT)
+            .orElseThrow(() -> new RuntimeException("Rôle CLIENT non trouvé"));
+      } else if (utilisateur instanceof Agent) {
+        roleParDefaut = roleUtilisateurRepository.findByRole(RoleUtilisateurEnum.AGENT)
+            .orElseThrow(() -> new RuntimeException("Rôle AGENT non trouvé"));
+      } else if (utilisateur instanceof Admin) {
+        roleParDefaut = roleUtilisateurRepository.findByRole(RoleUtilisateurEnum.ADMIN)
+            .orElseThrow(() -> new RuntimeException("Rôle ADMIN non trouvé"));
+      } else {
+        // Par défaut, rôle CLIENT
+        roleParDefaut = roleUtilisateurRepository.findByRole(RoleUtilisateurEnum.CLIENT)
+            .orElseThrow(() -> new RuntimeException("Rôle CLIENT non trouvé"));
+      }
+
+      utilisateur.ajouterRole(roleParDefaut);
+      utilisateurRepository.save(utilisateur);
+      System.out.println("✅ Rôle " + roleParDefaut.getRole() + " assigné à l'utilisateur existant: " + utilisateur.getEmail());
+    }
+  }
+
+  /**
    * Authentifie un utilisateur avec OTP
+   * Crée automatiquement un client si l'utilisateur n'existe pas (pour
+   * l'inscription)
    */
   @Transactional
   public ReponseAuthentification authentifier(RequeteAuthentification requete) {
     // Trouver l'utilisateur par email ou numéro de téléphone
     Optional<UtilisateurAbstrait> utilisateurOpt = findUtilisateurByIdentifiant(requete.getIdentifiant());
-    if (!utilisateurOpt.isPresent()) {
-      throw new ExceptionRessourceNonTrouvee("Utilisateur non trouvé");
-    }
+    UtilisateurAbstrait utilisateur;
 
-    UtilisateurAbstrait utilisateur = utilisateurOpt.get();
+    if (!utilisateurOpt.isPresent()) {
+      // Utilisateur n'existe pas : créer automatiquement un client
+      utilisateur = creerClientAutomatiquement(requete.getIdentifiant());
+      System.out.println("✅ Nouveau client créé automatiquement: " + utilisateur.getEmail());
+    } else {
+      utilisateur = utilisateurOpt.get();
+      // Assigner un rôle par défaut si l'utilisateur n'en a pas
+      assignerRoleParDefaut(utilisateur);
+    }
 
     // Utiliser le numéro de téléphone de l'utilisateur
     Optional<OTP> otpOpt = otpRepository.findByNumeroTelephoneAndCode(

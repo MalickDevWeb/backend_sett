@@ -1,6 +1,7 @@
 package malick.devweb.sett_back.data.seeder;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import malick.devweb.sett_back.data.factory.ReservationFactory;
@@ -16,6 +17,7 @@ import malick.devweb.sett_back.repository.ServiceRepository;
 import java.util.List;
 
 @Component
+@ConditionalOnProperty(value = "app.seeding.enabled", havingValue = "true", matchIfMissing = true)
 public class ReservationSeeder implements CommandLineRunner {
 
   private final ReservationRepository reservationRepository;
@@ -47,29 +49,29 @@ public class ReservationSeeder implements CommandLineRunner {
      * System.out.println("⚠️ Réservations déjà existantes, aucun ajout effectué.");
      * return;
      * }
-     * 
+     *
      * List<Client> clients = clientRepository.findAll();
      * List<Service> services = serviceRepository.findAll();
      * List<Agent> agents = agentRepository.findAll();
-     * 
+     *
      * if (clients.isEmpty() || services.isEmpty()) {
      * System.out.
      * println("⚠️ Pas assez de clients ou services pour créer des réservations.");
      * return;
      * }
-     * 
+     *
      * int nombreReservations = Math.min(50, clients.size() * services.size() / 4);
-     * 
+     *
      * for (int i = 0; i < nombreReservations; i++) {
      * Client client = clients.get(i % clients.size());
      * Service service = services.get(i % services.size());
      * Agent agent = agents.isEmpty() ? null : agents.get(i % agents.size());
-     * 
+     *
      * Reservation reservation =
      * ReservationFactory.creerReservationAleatoire(client, service, agent);
      * reservationRepository.save(reservation);
      * }
-     * 
+     *
      * System.out.println("✅ " + nombreReservations +
      * " réservations créées avec relations !");
      */

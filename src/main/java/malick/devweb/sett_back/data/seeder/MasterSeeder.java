@@ -1,6 +1,7 @@
 package malick.devweb.sett_back.data.seeder;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import malick.devweb.sett_back.data.factory.AdresseFactory;
@@ -22,6 +23,7 @@ import malick.devweb.sett_back.repository.*;
  * 8. Entités restantes (notifications, promotions, OTP)
  */
 @Component
+@ConditionalOnProperty(value = "app.seeding.enabled", havingValue = "true", matchIfMissing = true)
 public class MasterSeeder implements CommandLineRunner {
 
   // Injection de tous les repositories
@@ -64,70 +66,70 @@ public class MasterSeeder implements CommandLineRunner {
     System.out.println("🚀 Démarrage du seeding maître...");
 
     // 1. Paramètres système (pas de dépendances)
-    if (parametreRepository.count() == 0) {
-      System.out.println("📋 Seeding des paramètres système...");
-      seedParametres();
-    }
+    // if (parametreRepository.count() == 0) {
+    //   System.out.println("📋 Seeding des paramètres système...");
+    //   seedParametres();
+    // }
 
     // 2. Administrateurs (pas de dépendances)
-    if (adminRepository.count() == 0) {
-      System.out.println("👨‍💼 Seeding des administrateurs...");
-      seedAdmins();
-    }
+    // if (adminRepository.count() == 0) {
+    //   System.out.println("👨‍💼 Seeding des administrateurs...");
+    //   seedAdmins();
+    // }
 
     // 3. Agents (pas de dépendances)
-    if (agentRepository.count() == 0) {
-      System.out.println("👷 Seeding des agents...");
-      seedAgents();
-    }
+    // if (agentRepository.count() == 0) {
+    //   System.out.println("👷 Seeding des agents...");
+    //   seedAgents();
+    // }
 
     // 4. Clients avec adresses (pas de dépendances)
-    if (clientRepository.count() == 0) {
-      System.out.println("👥 Seeding des clients avec adresses...");
-      seedClients();
-    } else {
+    // if (clientRepository.count() == 0) {
+    //   System.out.println("👥 Seeding des clients avec adresses...");
+    //   seedClients();
+    // } else {
       // Toujours créer le client de test si nécessaire
       creerClientTest(clientRepository);
-    }
+    // }
 
     // 5. Services avec options (pas de dépendances)
-    if (serviceRepository.count() == 0) {
-      System.out.println("🛠️ Seeding des services avec options...");
-      seedServices();
-    }
+    // if (serviceRepository.count() == 0) {
+    //   System.out.println("🛠️ Seeding des services avec options...");
+    //   seedServices();
+    // }
 
     // 6. Réservations (dépend de clients, services, agents)
-    if (reservationRepository.count() == 0) {
-      System.out.println("📅 Seeding des réservations...");
-      seedReservations();
-    }
+    // if (reservationRepository.count() == 0) {
+    //   System.out.println("📅 Seeding des réservations...");
+    //   seedReservations();
+    // }
 
     // 7. Paiements (dépend de réservations)
-    if (paiementRepository.count() == 0) {
-      System.out.println("💳 Seeding des paiements...");
-      seedPaiements();
-    }
+    // if (paiementRepository.count() == 0) {
+    //   System.out.println("💳 Seeding des paiements...");
+    //   seedPaiements();
+    // }
 
     // 8. Notifications (dépend de clients/réservations)
-    if (notificationRepository.count() == 0) {
-      System.out.println("📢 Seeding des notifications...");
-      seedNotifications();
-    }
+    // if (notificationRepository.count() == 0) {
+    //   System.out.println("📢 Seeding des notifications...");
+    //   seedNotifications();
+    // }
 
     // 9. Promotions (pas de dépendances)
-    if (promotionRepository.count() == 0) {
-      System.out.println("🎉 Seeding des promotions...");
-      seedPromotions();
-    }
+    // if (promotionRepository.count() == 0) {
+    //   System.out.println("🎉 Seeding des promotions...");
+    //   seedPromotions();
+    // }
 
     // 10. OTP (dépend de clients)
-    if (otpRepository.count() == 0) {
-      System.out.println("🔐 Seeding des OTP...");
-      seedOTP();
-    }
+    // if (otpRepository.count() == 0) {
+    //   System.out.println("🔐 Seeding des OTP...");
+    //   seedOTP();
+    // }
 
-    System.out.println("✅ Seeding maître terminé avec succès !");
-    System.out.println("📊 Statistiques finales :");
+    System.out.println("⏸️ Seeding maître mis en pause - Aucun seeding effectué");
+    System.out.println("📊 Statistiques actuelles :");
     System.out.println("   - Paramètres : " + parametreRepository.count());
     System.out.println("   - Admins : " + adminRepository.count());
     System.out.println("   - Agents : " + agentRepository.count());

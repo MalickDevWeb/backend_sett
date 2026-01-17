@@ -5,11 +5,12 @@ spring:
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
       show-sql: true
   devtools:
     restart:
       enabled: false
+    add-properties: false
   security:
     jwt:
       secret: VotreCleSecreteSuperSecure1234567890!@#$%^&*()
@@ -18,6 +19,17 @@ spring:
 
 server:
   port: 8099
+
+app:
+  seeding:
+    enabled: false
+
+  notification:
+    provider: console # console (dev) ou orange (prod)
+    orange:
+      api-key: ${ORANGE_API_KEY:test_key}
+      api-url: https://api.orange.com
+      sender-name: SETT
 
 logging:
   level:

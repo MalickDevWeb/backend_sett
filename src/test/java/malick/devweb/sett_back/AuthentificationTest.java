@@ -3,7 +3,7 @@ package malick.devweb.sett_back;
 import malick.devweb.sett_back.controller.ControleurAuthentification;
 import malick.devweb.sett_back.dto.reponses.ReponseAuthentification;
 import malick.devweb.sett_back.dto.requetes.RequeteAuthentification;
-import malick.devweb.sett_back.dto.requetes.RequeteDemandeOTP;
+import malick.devweb.sett_back.dto.requetes.RequeteInitAuthentification;
 import malick.devweb.sett_back.entity.Client;
 import malick.devweb.sett_back.entity.RoleUtilisateur;
 import malick.devweb.sett_back.entity.enums.RoleUtilisateurEnum;
@@ -61,12 +61,12 @@ public class AuthentificationTest {
   }
 
   @Test
-  void testDemanderOTP() {
-    // Tester la demande d'OTP
-    RequeteDemandeOTP requete = new RequeteDemandeOTP();
+  void testDemarrerAuthentification() {
+    // Tester le démarrage d'authentification
+    RequeteInitAuthentification requete = new RequeteInitAuthentification();
     requete.setIdentifiant(emailTest);
 
-    ResponseEntity<String> response = controleurAuth.demanderOTP(requete);
+    ResponseEntity<String> response = controleurAuth.demarrerAuthentification(requete);
 
     assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
     assertThat(response.getBody()).contains("OTP envoyé");
@@ -95,10 +95,10 @@ public class AuthentificationTest {
 
   @Test
   void testAuthentificationComplete() throws Exception {
-    // Étape 1: Demander un OTP
-    RequeteDemandeOTP requeteOTP = new RequeteDemandeOTP();
+    // Étape 1: Démarrer l'authentification
+    RequeteInitAuthentification requeteOTP = new RequeteInitAuthentification();
     requeteOTP.setIdentifiant(emailTest);
-    ResponseEntity<String> otpResponse = controleurAuth.demanderOTP(requeteOTP);
+    ResponseEntity<String> otpResponse = controleurAuth.demarrerAuthentification(requeteOTP);
     assertThat(otpResponse.getStatusCode().is2xxSuccessful()).isTrue();
 
     // Étape 2: Récupérer le code OTP (en développement, il est affiché dans les

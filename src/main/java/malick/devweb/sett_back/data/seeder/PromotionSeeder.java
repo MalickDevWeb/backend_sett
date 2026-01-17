@@ -1,6 +1,7 @@
 package malick.devweb.sett_back.data.seeder;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import malick.devweb.sett_back.data.factory.PromotionFactory;
@@ -8,6 +9,7 @@ import malick.devweb.sett_back.entity.Promotion;
 import malick.devweb.sett_back.repository.PromotionRepository;
 
 @Component
+@ConditionalOnProperty(value = "app.seeding.enabled", havingValue = "true", matchIfMissing = true)
 public class PromotionSeeder implements CommandLineRunner {
 
   private final PromotionRepository promotionRepository;

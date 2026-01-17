@@ -11,7 +11,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import malick.devweb.sett_back.core.abstractClasse.UtilisateurAbstrait;
 import malick.devweb.sett_back.dto.reponses.ReponseAuthentification;
 import malick.devweb.sett_back.dto.requetes.RequeteAuthentification;
-import malick.devweb.sett_back.dto.requetes.RequeteDemandeOTP;
+import malick.devweb.sett_back.dto.requetes.RequeteInitAuthentification;
 import malick.devweb.sett_back.repository.UtilisateurRepository;
 import malick.devweb.sett_back.service.ServiceAuthentification;
 import malick.devweb.sett_back.service.ServiceOTP;
@@ -19,11 +19,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
-@Tag(name = "Authentication", description = "Endpoints pour la gestion de l'authentification OTP-based avec JWT")
+@Tag(name = "Authentication", description = "Authentification OTP-based avec JWT\n\n" +
+    "**Flux d'authentification :**\n" +
+    "1. `POST /se-connecter-creer` → Recevoir OTP\n" +
+    "2. `POST /login` → Obtenir token JWT\n" +
+    "3. Utiliser `Authorization: Bearer <token>`\n" +
+    "4. `POST /refresh` → Renouveler token\n" +
+    "5. `POST /logout` → Déconnexion\n\n" +
+    "**Formats acceptés :**\n" +
+    "- Téléphone : +221771234567\n" +
+    "- Email : user@example.com\n\n" +
+    "**Rôles automatiques :**\n" +
+    "- Nouveaux clients → `CLIENT`\n" +
+    "- Utilisateurs existants → Rôle actuel préservé")
 public class ControleurAuthentification {
 
   @Autowired
@@ -49,35 +62,54 @@ public class ControleurAuthentification {
   }
 
   /**
-   * Demande un OTP pour l'authentification
+   * Démarre le processus d'authentification (inscription ou connexion)
+   * Envoie un OTP et crée automatiquement un compte si nécessaire
    */
-  @Operation(summary = "Demander un OTP", description = "Envoie un code OTP (One-Time Password) par SMS/Email pour l'authentification. Le code expire après 5 minutes.")
+  @Operation(summary = "Se connecter ou créer un compte", description = "Endpoint unifié pour la connexion et l'inscription. Envoie un code OTP par SMS et détecte automatiquement si l'utilisateur existe ou doit être créé.\n\n"
+      +
+      "**Fonctionnement automatique :**\n" +
+      "1. Fournissez votre email OU numéro de téléphone\n" +
+      "2. Le système détecte si vous avez déjà un compte\n" +
+      "3. Recevez un OTP par SMS\n" +
+      "4. Utilisez l'OTP dans `/login` pour finaliser\n\n" +
+      "**Pour les comptes existants :**\n" +
+      "- Connexion normale avec OTP\n\n" +
+      "**Pour les nouveaux comptes :**\n" +
+      "- Création automatique lors de la validation OTP\n" +
+      "- Email temporaire généré si téléphone fourni\n" +
+      "- Numéro temporaire généré si email fourni\n\n" +
+      "**Formats acceptés :**\n" +
+      "- Téléphone : +221771234567\n" +
+      "- Email : user@example.com")
   @ApiResponses(value = {
-      @ApiResponse(responseCode = "200", description = "OTP envoyé avec succès", content = @Content(mediaType = "application/json", schema = @Schema(example = "OTP envoyé avec succès"))),
-      @ApiResponse(responseCode = "400", description = "Erreur: Utilisateur non trouvé ou erreur d'envoi", content = @Content(mediaType = "application/json", schema = @Schema(example = "Utilisateur non trouvé")))
+      @ApiResponse(responseCode = "200", description = "OTP envoyé avec succès",
+                   content = @Content(mediaType = "application/json",
+                   schema = @Schema(description = "Message de confirmation",
+                   example = "OTP envoyé pour créer votre nouveau compte (ou connexion à votre compte existant)"))),
+      @ApiResponse(responseCode = "400", description = "Format d'identifiant invalide",
+                   content = @Content(mediaType = "application/json",
+                   schema = @Schema(example = "Format d'identifiant invalide. Utilisez un email (xxx@xxx.xxx) ou un numéro sénégalais (+221xxxxxxxxx)")))
   })
-  @PostMapping("/request-otp")
-  public ResponseEntity<String> demanderOTP(
-      @RequestBody RequeteDemandeOTP requete) {
+  @PostMapping("/se-connecter-creer")
+  public ResponseEntity<String> demarrerAuthentification(
+      @Valid @RequestBody RequeteInitAuthentification requete) {
     try {
-      // Récupérer l'utilisateur par email ou numéro de téléphone
-      Optional<UtilisateurAbstrait> utilisateurOpt = findUtilisateurByIdentifiant(requete.getIdentifiant());
-      if (!utilisateurOpt.isPresent()) {
-        return ResponseEntity.badRequest().body("Utilisateur non trouvé");
+      if (!requete.isValide()) {
+        return ResponseEntity.badRequest().body(
+            "Format d'identifiant invalide. Utilisez un email (xxx@xxx.xxx) ou un numéro sénégalais (+221xxxxxxxxx)");
       }
 
-      UtilisateurAbstrait utilisateur = utilisateurOpt.get();
-      serviceOTP.envoyerOTP(utilisateur.getNumeroTelephone(), "AUTHENTIFICATION");
-      return ResponseEntity.ok("OTP envoyé avec succès");
+      String message = serviceAuthentification.initialiserAuthentification(requete);
+      return ResponseEntity.ok(message);
     } catch (Exception e) {
-      return ResponseEntity.badRequest().body("Erreur lors de l'envoi de l'OTP: " + e.getMessage());
+      return ResponseEntity.badRequest().body("Erreur lors du démarrage de l'authentification: " + e.getMessage());
     }
   }
 
   /**
    * Authentifie un utilisateur avec OTP
    */
-  @Operation(summary = "S'authentifier avec OTP", description = "Authentifie un utilisateur en vérifiant son identifiant et le code OTP. Retourne un JWT access token et un refresh token.")
+  @Operation(summary = "S'authentifier avec OTP", description = "Authentifie un utilisateur en vérifiant son identifiant et le code OTP. Retourne un JWT access token et un refresh token.\n\n**Formats d'identifiant acceptés :**\n- Numéro de téléphone : +221771234567\n- Email : user@example.com")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Authentification réussie", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ReponseAuthentification.class))),
       @ApiResponse(responseCode = "400", description = "Code OTP invalide ou expiré", content = @Content(mediaType = "application/json", schema = @Schema(example = "Code OTP invalide ou expiré"))),

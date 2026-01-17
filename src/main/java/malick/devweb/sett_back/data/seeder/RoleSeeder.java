@@ -8,6 +8,7 @@ import malick.devweb.sett_back.repository.PermissionRepository;
 import malick.devweb.sett_back.repository.RoleUtilisateurRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
@@ -18,6 +19,7 @@ import java.util.Set;
 
 @Component
 @Order(1) // Exécuter en premier
+@ConditionalOnProperty(value = "app.seeding.enabled", havingValue = "true", matchIfMissing = true)
 public class RoleSeeder implements CommandLineRunner {
 
   @Autowired

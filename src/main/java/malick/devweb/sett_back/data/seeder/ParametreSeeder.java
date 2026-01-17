@@ -3,6 +3,7 @@ package malick.devweb.sett_back.data.seeder;
 import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import malick.devweb.sett_back.entity.Parametre;
@@ -11,6 +12,7 @@ import malick.devweb.sett_back.entity.enums.TypeParametreEnum;
 import malick.devweb.sett_back.repository.ParametreRepository;
 
 @Component
+@ConditionalOnProperty(value = "app.seeding.enabled", havingValue = "true", matchIfMissing = true)
 public class ParametreSeeder implements CommandLineRunner {
 
   private final ParametreRepository parametreRepository;
