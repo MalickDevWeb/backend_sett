@@ -117,7 +117,7 @@ PATCH /api/clients/{id}/verify
 
 ```
 [PRIORITY: P0 - CRITICAL]
-GET /api/clients/{clientId}/addresses
+GET /api/clients/{clientId}/adresses
 ├─ Description: Lister toutes les adresses d'un client
 ├─ Méthode: getAddressesByClient(Long clientId)
 ├─ Path Params: clientId
@@ -126,7 +126,7 @@ GET /api/clients/{clientId}/addresses
 └─ Status Codes: 200, 404
 
 [PRIORITY: P0 - CRITICAL]
-GET /api/addresses/{id}
+DELETE /api/clients/{clientId}/adresses/{adresseId}
 ├─ Description: Récupérer une adresse spécifique
 ├─ Méthode: getById(Long id)
 ├─ Path Params: id
@@ -923,7 +923,7 @@ DELETE /api/promotions/{id}
 
 | Phase | Priorité | Endpoints | Durée Estimée | Entités | Status |
 |-------|----------|-----------|---------------|---------|--------|
-| 1 | P0-P1 | 24 | 5-7 jours | Client, Adresse, Service | ⏳ |
+| 1 | P0-P1 | 24 | 5-7 jours | Client, Adresse, Service | ✅ |
 | 2 | P1-P2 | 28 | 5-7 jours | OptionService, Reservation, Agent | ⏳ |
 | 3 | P2-P3 | 20 | 4-5 jours | Paiement, Stats | ⏳ |
 | 4 | P3 | 14 | 2-3 jours | Admin, Paramètre, Promotion | ⏳ |

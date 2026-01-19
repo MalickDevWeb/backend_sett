@@ -108,7 +108,7 @@ public UtilisateurAbstrait getUtilisateurCourant()
 
 **Endpoints**:
 
-#### POST /api/auth/request-otp
+#### POST /api/auth/se-connecter-creer
 
 Demande un OTP pour l'authentification
 
@@ -268,7 +268,7 @@ public void marquerCommeUtilise()
 ### Test 1: Request OTP ✅
 
 ```bash
-curl -X POST "http://localhost:8099/api/auth/request-otp" \
+curl -X POST "http://localhost:8099/api/auth/se-connecter-creer" \
   -H "Content-Type: application/json" \
   -d '{"identifiant":"test@example.com"}'
 ```

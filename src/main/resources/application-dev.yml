@@ -5,7 +5,7 @@ spring:
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create-drop
       show-sql: true
   devtools:
     restart:
@@ -22,7 +22,7 @@ server:
 
 app:
   seeding:
-    enabled: false
+    enabled: true
 
   notification:
     provider: console # console (dev) ou orange (prod)

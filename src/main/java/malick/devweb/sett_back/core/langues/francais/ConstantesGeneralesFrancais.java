@@ -31,7 +31,8 @@ public class ConstantesGeneralesFrancais {
 
   // ============ PATTERNS DE VALIDATION ============
 
-  public static final String PATTERN_TELEPHONE = "^[0-9]{9,15}$";
+  public static final String PATTERN_TELEPHONE = "^\\+221[0-9]{9}$";
+  public static final String PATTERN_TELEPHONE_SANS_INDICATIF = "^[0-9]{9}$";
   public static final String PATTERN_EMAIL = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
 
   // ============ CODES HTTP ============

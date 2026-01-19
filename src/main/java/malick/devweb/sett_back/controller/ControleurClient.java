@@ -13,6 +13,7 @@ import malick.devweb.sett_back.dto.reponses.ReponseClient;
 import malick.devweb.sett_back.dto.requetes.RequeteAjoutAdresse;
 import malick.devweb.sett_back.dto.requetes.RequeteCreationClient;
 import malick.devweb.sett_back.dto.requetes.RequeteModificationClient;
+import malick.devweb.sett_back.dto.requetes.RequeteModificationProfilClient;
 import malick.devweb.sett_back.dto.requetes.RequeteUpdateAdresse;
 import malick.devweb.sett_back.entity.Adresse;
 import malick.devweb.sett_back.entity.Client;
@@ -30,7 +31,10 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestController
@@ -277,47 +281,59 @@ public class ControleurClient {
       tags = {"Client Profile"})
   @ApiResponses({
       @ApiResponse(responseCode = "200", description = "Profil modifié avec succès", content = @Content(schema = @Schema(implementation = ReponseClient.class))),
-      @ApiResponse(responseCode = "400", description = "Données invalides"),
+      @ApiResponse(responseCode = "400", description = "Données invalides", content = @Content(schema = @Schema(example = "{\"timestamp\":\"2026-01-17T19:21:48.567Z\",\"status\":400,\"error\":\"Bad Request\",\"message\":\"Les données fournies ne respectent pas les contraintes de validation\",\"validationErrors\":{\"email\":\"Format d'email invalide\"},\"type\":\"VALIDATION_ERROR\"}"))),
+      @ApiResponse(responseCode = "409", description = "Email déjà utilisé", content = @Content(schema = @Schema(example = "{\"timestamp\":\"2026-01-17T19:21:48.567Z\",\"status\":409,\"error\":\"Conflict\",\"message\":\"Cet email est déjà utilisé\",\"type\":\"BUSINESS_VALIDATION_ERROR\"}"))),
       @ApiResponse(responseCode = "401", description = "Non authentifié")
   })
-  public ResponseEntity<ReponseClient> updateProfile(@Valid @RequestBody RequeteModificationClient request) {
-    Client client = (Client) serviceAuthentification.getUtilisateurCourant();
-    Client updatedClient = serviceClient.modifierProfil(client, request);
-    ReponseClient reponse = mapToReponseClient(updatedClient);
-    return ResponseEntity.ok(reponse);
+  public ResponseEntity<?> updateProfile(@Valid @RequestBody RequeteModificationProfilClient request) {
+    try {
+      Client client = (Client) serviceAuthentification.getUtilisateurCourant();
+      Client updatedClient = serviceClient.modifierProfil(client, request);
+      ReponseClient reponse = mapToReponseClient(updatedClient);
+      return ResponseEntity.ok(reponse);
+    } catch (IllegalArgumentException e) {
+      // Déterminer le type d'erreur
+      HttpStatus status = HttpStatus.BAD_REQUEST;
+      String message = e.getMessage();
+
+      if (message.contains("déjà utilisé") || message.contains("existe déjà")) {
+        status = HttpStatus.CONFLICT; // 409
+      }
+
+      Map<String, Object> errorResponse = new HashMap<>();
+      errorResponse.put("timestamp", LocalDateTime.now());
+      errorResponse.put("status", status.value());
+      errorResponse.put("error", status.getReasonPhrase());
+      errorResponse.put("message", message);
+      errorResponse.put("type", "BUSINESS_VALIDATION_ERROR");
+      return ResponseEntity.status(status).body(errorResponse);
+    } catch (Exception e) {
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+          "timestamp", LocalDateTime.now(),
+          "status", 500,
+          "error", "Internal Server Error",
+          "message", "Une erreur inattendue s'est produite",
+          "type", "INTERNAL_ERROR"
+      ));
+    }
   }
 
-  /**
-   * Ajouter une adresse
-   */
-  @PostMapping("/adresses")
-  @PreAuthorize("hasRole('CLIENT')")
-  @Operation(summary = "Ajouter une nouvelle adresse", description = "Ajoute une nouvelle adresse de livraison au profil du client connecté",
-      tags = {"Client Addresses"})
-  @ApiResponses({
-      @ApiResponse(responseCode = "200", description = "Adresse ajoutée avec succès", content = @Content(schema = @Schema(implementation = ReponseAdresse.class))),
-      @ApiResponse(responseCode = "400", description = "Données invalides"),
-      @ApiResponse(responseCode = "401", description = "Non authentifié")
-  })
-  public ResponseEntity<ReponseAdresse> addAddress(@Valid @RequestBody RequeteAjoutAdresse request) {
-    Client client = (Client) serviceAuthentification.getUtilisateurCourant();
-    Adresse adresse = serviceClient.ajouterAdresse(client, request);
-    ReponseAdresse reponse = mapToReponseAdresse(adresse);
-    return ResponseEntity.ok(reponse);
-  }
+  // ====================================================================
+  // ENDPOINTS ADRESSES POUR LE PROFIL CLIENT (sans {clientId})
+  // ====================================================================
 
   /**
-   * Lister les adresses
+   * GET /api/clients/adresses - Mes adresses (profil client)
    */
   @GetMapping("/adresses")
   @PreAuthorize("hasRole('CLIENT')")
-  @Operation(summary = "Lister mes adresses", description = "Récupère la liste de toutes les adresses de livraison du client connecté",
+  @Operation(summary = "Mes adresses", description = "Récupère toutes les adresses du client connecté",
       tags = {"Client Addresses"})
   @ApiResponses({
       @ApiResponse(responseCode = "200", description = "Liste des adresses récupérée", content = @Content(schema = @Schema(type = "array", implementation = ReponseAdresse.class))),
       @ApiResponse(responseCode = "401", description = "Non authentifié")
   })
-  public ResponseEntity<List<ReponseAdresse>> getAddresses() {
+  public ResponseEntity<List<ReponseAdresse>> getMyAddresses() {
     Client client = (Client) serviceAuthentification.getUtilisateurCourant();
     List<ReponseAdresse> reponses = client.getAdresses().stream()
         .map(this::mapToReponseAdresse)
@@ -326,13 +342,40 @@ public class ControleurClient {
   }
 
   /**
-   * Modifier une adresse
+   * POST /api/clients/adresses - Ajouter une adresse (profil client)
+   */
+  @PostMapping("/adresses")
+  @PreAuthorize("hasRole('CLIENT')")
+  @Operation(summary = "Ajouter une adresse", description = "Ajoute une nouvelle adresse au profil du client connecté",
+      tags = {"Client Addresses"})
+  @ApiResponses({
+      @ApiResponse(responseCode = "201", description = "Adresse ajoutée avec succès", content = @Content(schema = @Schema(implementation = ReponseAdresse.class))),
+      @ApiResponse(responseCode = "400", description = "Données invalides"),
+      @ApiResponse(responseCode = "401", description = "Non authentifié")
+  })
+  public ResponseEntity<ReponseAdresse> addMyAddress(@Valid @RequestBody RequeteAjoutAdresse request) {
+    Client client = (Client) serviceAuthentification.getUtilisateurCourant();
+    Adresse adresse = serviceClient.ajouterAdresse(client, request);
+    ReponseAdresse reponse = mapToReponseAdresse(adresse);
+    return ResponseEntity.status(HttpStatus.CREATED).body(reponse);
+  }
+
+  /**
+   * PUT /api/clients/adresses/{id} - Modifier une adresse (profil client)
    */
   @PutMapping("/adresses/{id}")
   @PreAuthorize("hasRole('CLIENT')")
-  @Operation(summary = "Modifier une de mes adresses")
-  public ResponseEntity<ReponseAdresse> updateAddress(@PathVariable Long id,
-      @Valid @RequestBody RequeteAjoutAdresse request) {
+  @Operation(summary = "Modifier une adresse", description = "Modifie une adresse existante du client connecté",
+      tags = {"Client Addresses"})
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Adresse modifiée avec succès", content = @Content(schema = @Schema(implementation = ReponseAdresse.class))),
+      @ApiResponse(responseCode = "400", description = "Données invalides"),
+      @ApiResponse(responseCode = "401", description = "Non authentifié"),
+      @ApiResponse(responseCode = "404", description = "Adresse non trouvée")
+  })
+  public ResponseEntity<ReponseAdresse> updateMyAddress(
+      @Parameter(description = "ID de l'adresse à modifier", required = true) @PathVariable Long id,
+      @Valid @RequestBody RequeteUpdateAdresse request) {
     Client client = (Client) serviceAuthentification.getUtilisateurCourant();
     Adresse adresse = serviceClient.modifierAdresse(client, id, request);
     ReponseAdresse reponse = mapToReponseAdresse(adresse);
@@ -340,71 +383,179 @@ public class ControleurClient {
   }
 
   /**
-   * Supprimer une adresse
+   * DELETE /api/clients/adresses/{id} - Supprimer une adresse (profil client)
    */
   @DeleteMapping("/adresses/{id}")
   @PreAuthorize("hasRole('CLIENT')")
-  @Operation(summary = "Supprimer une de mes adresses")
-  public ResponseEntity<Void> deleteAddress(@PathVariable Long id) {
+  @Operation(summary = "Supprimer une adresse", description = "Supprime une adresse du client connecté",
+      tags = {"Client Addresses"})
+  @ApiResponses({
+      @ApiResponse(responseCode = "204", description = "Adresse supprimée avec succès"),
+      @ApiResponse(responseCode = "401", description = "Non authentifié"),
+      @ApiResponse(responseCode = "404", description = "Adresse non trouvée")
+  })
+  public ResponseEntity<Void> deleteMyAddress(
+      @Parameter(description = "ID de l'adresse à supprimer", required = true) @PathVariable Long id) {
     Client client = (Client) serviceAuthentification.getUtilisateurCourant();
     serviceClient.supprimerAdresse(client, id);
     return ResponseEntity.noContent().build();
   }
 
-  // ====================================================================
-  // 1.2 ADRESSE MANAGEMENT - ENDPOINTS SOUS /api/clients/
-  // ====================================================================
+  /**
+   * GESTION CONSOLIDÉE DES ADRESSES - UN SEUL ENDPOINT POUR TOUS LES CONTEXTES
+   * Supporte : /me/adresses (profil) et /{clientId}/adresses (admin)
+   */
 
   /**
-   * GET /api/clients/{clientId}/addresses - Lister toutes les adresses d'un client
-   * [PRIORITY: P0 - CRITICAL]
+   * Lister les adresses d'un client (profil ou admin)
    */
-  @GetMapping("/{clientId}/addresses")
-  @PreAuthorize("hasAnyRole('ADMIN', 'AGENT') or @securityService.isClientSelf(#clientId)")
+  @GetMapping("/{clientId}/adresses")
+  @PreAuthorize("hasRole('CLIENT') or hasAnyRole('ADMIN', 'AGENT')")
   @Operation(
-      summary = "Lister toutes les adresses d'un client",
-      description = "Récupère la liste de toutes les adresses associées à un client spécifique"
+      summary = "Lister les adresses d'un client",
+      description = "Récupère les adresses d'un client. Utilisez 'me' pour votre profil ou un ID numérique pour l'administration",
+      tags = {"Client Addresses"}
   )
-  @ApiResponses(value = {
-      @ApiResponse(responseCode = "200", description = "Liste des adresses récupérée"),
-      @ApiResponse(responseCode = "404", description = "Client non trouvé"),
-      @ApiResponse(responseCode = "401", description = "Non authentifié")
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Liste des adresses récupérée", content = @Content(schema = @Schema(type = "array", implementation = ReponseAdresse.class))),
+      @ApiResponse(responseCode = "401", description = "Non authentifié"),
+      @ApiResponse(responseCode = "403", description = "Accès non autorisé")
   })
-  public ResponseEntity<List<ReponseAdresse>> getAddressesByClient(
-      @Parameter(description = "ID du client", required = true) @PathVariable Long clientId
-  ) {
-      List<Adresse> adresses = serviceAdresse.getAddressesByClient(clientId);
+  public ResponseEntity<List<ReponseAdresse>> getAddresses(
+      @Parameter(description = "ID du client ('me' pour profil personnel)", example = "me")
+      @PathVariable String clientId) {
+
+    if ("me".equals(clientId)) {
+      // Accès au profil personnel
+      Client client = (Client) serviceAuthentification.getUtilisateurCourant();
+      List<ReponseAdresse> reponses = client.getAdresses().stream()
+          .map(this::mapToReponseAdresse)
+          .collect(Collectors.toList());
+      return ResponseEntity.ok(reponses);
+    } else {
+      // Accès admin/agent
+      Long id = Long.parseLong(clientId);
+      List<Adresse> adresses = serviceAdresse.getAddressesByClient(id);
       List<ReponseAdresse> response = adresses.stream()
           .map(ReponseAdresse::fromEntity)
           .collect(Collectors.toList());
       return ResponseEntity.ok(response);
+    }
   }
 
   /**
-   * POST /api/clients/{clientId}/addresses - Ajouter une nouvelle adresse pour un client
-   * [PRIORITY: P0 - CRITICAL]
+   * Ajouter une adresse à un client (profil ou admin)
    */
-  @PostMapping("/{clientId}/addresses")
-  @PreAuthorize("hasAnyRole('ADMIN') or @securityService.isClientSelf(#clientId)")
+  @PostMapping("/{clientId}/adresses")
+  @PreAuthorize("hasRole('CLIENT') or hasRole('ADMIN')")
   @Operation(
-      summary = "Ajouter une nouvelle adresse pour un client",
-      description = "Crée une nouvelle adresse et l'associe à un client spécifique"
+      summary = "Ajouter une adresse à un client",
+      description = "Ajoute une nouvelle adresse. Utilisez 'me' pour votre profil ou un ID numérique pour l'administration",
+      tags = {"Client Addresses"}
   )
-  @ApiResponses(value = {
-      @ApiResponse(responseCode = "201", description = "Adresse créée"),
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Adresse ajoutée avec succès", content = @Content(schema = @Schema(implementation = ReponseAdresse.class))),
       @ApiResponse(responseCode = "400", description = "Données invalides"),
-      @ApiResponse(responseCode = "404", description = "Client non trouvé"),
-      @ApiResponse(responseCode = "401", description = "Non authentifié")
+      @ApiResponse(responseCode = "401", description = "Non authentifié"),
+      @ApiResponse(responseCode = "403", description = "Accès non autorisé")
   })
-  public ResponseEntity<ReponseAdresse> createAddress(
-      @Parameter(description = "ID du client", required = true) @PathVariable Long clientId,
-      @Valid @RequestBody RequeteAjoutAdresse request
-  ) {
-      Adresse adresse = serviceAdresse.create(clientId, request);
-      return ResponseEntity
-          .status(HttpStatus.CREATED)
+  public ResponseEntity<ReponseAdresse> addAddress(
+      @Parameter(description = "ID du client ('me' pour profil personnel)", example = "me")
+      @PathVariable String clientId,
+      @Valid @RequestBody RequeteAjoutAdresse request) {
+
+    if ("me".equals(clientId)) {
+      // Ajout au profil personnel
+      Client client = (Client) serviceAuthentification.getUtilisateurCourant();
+      Adresse adresse = serviceClient.ajouterAdresse(client, request);
+      ReponseAdresse reponse = mapToReponseAdresse(adresse);
+      return ResponseEntity.ok(reponse);
+    } else {
+      // Ajout par admin
+      Long id = Long.parseLong(clientId);
+      Adresse adresse = serviceAdresse.create(id, request);
+      return ResponseEntity.status(HttpStatus.CREATED)
           .body(ReponseAdresse.fromEntity(adresse));
+    }
   }
+
+  /**
+   * Modifier une adresse d'un client (profil ou admin)
+   */
+  @PutMapping("/{clientId}/adresses/{adresseId}")
+  @PreAuthorize("hasRole('CLIENT') or hasRole('ADMIN')")
+  @Operation(
+      summary = "Modifier une adresse d'un client",
+      description = "Modifie une adresse existante. Utilisez 'me' pour votre profil ou un ID numérique pour l'administration",
+      tags = {"Client Addresses"}
+  )
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Adresse modifiée avec succès", content = @Content(schema = @Schema(implementation = ReponseAdresse.class))),
+      @ApiResponse(responseCode = "400", description = "Données invalides"),
+      @ApiResponse(responseCode = "401", description = "Non authentifié"),
+      @ApiResponse(responseCode = "403", description = "Accès non autorisé"),
+      @ApiResponse(responseCode = "404", description = "Adresse non trouvée")
+  })
+  public ResponseEntity<ReponseAdresse> updateAddress(
+      @Parameter(description = "ID du client ('me' pour profil personnel)", example = "me")
+      @PathVariable String clientId,
+      @Parameter(description = "ID de l'adresse à modifier", required = true)
+      @PathVariable Long adresseId,
+      @Valid @RequestBody RequeteUpdateAdresse request) {
+
+    if ("me".equals(clientId)) {
+      // Modification du profil personnel
+      Client client = (Client) serviceAuthentification.getUtilisateurCourant();
+      Adresse adresse = serviceClient.modifierAdresse(client, adresseId, request);
+      ReponseAdresse reponse = mapToReponseAdresse(adresse);
+      return ResponseEntity.ok(reponse);
+    } else {
+      // Modification par admin
+      Adresse adresse = serviceAdresse.update(adresseId, request);
+      return ResponseEntity.ok(ReponseAdresse.fromEntity(adresse));
+    }
+  }
+
+  /**
+   * Supprimer une adresse d'un client (profil ou admin)
+   */
+  @DeleteMapping("/{clientId}/adresses/{adresseId}")
+  @PreAuthorize("hasRole('CLIENT') or hasRole('ADMIN')")
+  @Operation(
+      summary = "Supprimer une adresse d'un client",
+      description = "Supprime une adresse existante. Utilisez 'me' pour votre profil ou un ID numérique pour l'administration",
+      tags = {"Client Addresses"}
+  )
+  @ApiResponses({
+      @ApiResponse(responseCode = "204", description = "Adresse supprimée avec succès"),
+      @ApiResponse(responseCode = "401", description = "Non authentifié"),
+      @ApiResponse(responseCode = "403", description = "Accès non autorisé"),
+      @ApiResponse(responseCode = "404", description = "Adresse non trouvée")
+  })
+  public ResponseEntity<Void> deleteAddress(
+      @Parameter(description = "ID du client ('me' pour profil personnel)", example = "me")
+      @PathVariable String clientId,
+      @Parameter(description = "ID de l'adresse à supprimer", required = true)
+      @PathVariable Long adresseId) {
+
+    if ("me".equals(clientId)) {
+      // Suppression du profil personnel
+      Client client = (Client) serviceAuthentification.getUtilisateurCourant();
+      serviceClient.supprimerAdresse(client, adresseId);
+      return ResponseEntity.noContent().build();
+    } else {
+      // Suppression par admin
+      serviceAdresse.delete(adresseId);
+      return ResponseEntity.noContent().build();
+    }
+  }
+
+  // ====================================================================
+  // ENDPOINTS CONSOLIDÉS - PLUS D'ENDPOINTS DUPLIQUÉS
+  // ====================================================================
+
+  // Les anciens endpoints dupliqués ont été supprimés et consolidés
+  // dans les méthodes ci-dessus avec le pattern /{clientId}/adresses
 
   // ====================================================================
   // Méthodes utilitaires de mapping

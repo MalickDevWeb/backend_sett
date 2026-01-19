@@ -160,12 +160,7 @@ public class Paiement {
   }
 
   public void payerCommission() {
-    if (montantCommission != null && montantCommission.compareTo(BigDecimal.ZERO) > 0) {
-      this.estCommissionPayee = true;
-      this.dateCommissionPayee = LocalDateTime.now();
-      if (this.agent != null) {
-        this.agent.ajouterCommission(this.montantCommission);
-      }
-    }
+    this.estCommissionPayee = true;
+    this.dateCommissionPayee = LocalDateTime.now();
   }
 }

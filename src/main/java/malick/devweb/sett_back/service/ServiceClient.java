@@ -4,6 +4,8 @@ import malick.devweb.sett_back.core.abstractClasse.UtilisateurAbstrait;
 import malick.devweb.sett_back.dto.requetes.RequeteAjoutAdresse;
 import malick.devweb.sett_back.dto.requetes.RequeteCreationClient;
 import malick.devweb.sett_back.dto.requetes.RequeteModificationClient;
+import malick.devweb.sett_back.dto.requetes.RequeteModificationProfilClient;
+import malick.devweb.sett_back.dto.requetes.RequeteUpdateAdresse;
 import malick.devweb.sett_back.entity.Adresse;
 import malick.devweb.sett_back.entity.Client;
 import malick.devweb.sett_back.exception.ExceptionRessourceNonTrouvee;
@@ -175,17 +177,17 @@ public class ServiceClient {
    * Modifier le profil d'un client
    */
   @Transactional
-  public Client modifierProfil(Client client, RequeteModificationClient request) {
-    // Vérifier que l'email n'est pas déjà utilisé par un autre utilisateur
-    if (!client.getEmail().equals(request.getEmail())) {
+  public Client modifierProfil(Client client, RequeteModificationProfilClient request) {
+    // Vérifier que l'email n'est pas déjà utilisé par un autre utilisateur (seulement si fourni)
+    if (request.getEmail() != null && !client.getEmail().equals(request.getEmail())) {
       utilisateurRepository.findByEmail(request.getEmail()).ifPresent(u -> {
         throw new IllegalArgumentException("Cet email est déjà utilisé");
       });
+      client.setEmail(request.getEmail());
     }
 
     // Mettre à jour les informations
     client.setNomComplet(request.getNomComplet());
-    client.setEmail(request.getEmail());
 
     if (request.getLanguePreferee() != null) {
       client.setLanguePreferee(request.getLanguePreferee());
@@ -233,7 +235,7 @@ public class ServiceClient {
    * Modifier une adresse d'un client
    */
   @Transactional
-  public Adresse modifierAdresse(Client client, Long adresseId, RequeteAjoutAdresse request) {
+  public Adresse modifierAdresse(Client client, Long adresseId, RequeteUpdateAdresse request) {
     Adresse adresse = client.getAdresses().stream()
         .filter(addr -> addr.getId().equals(adresseId))
         .findFirst()
@@ -244,15 +246,33 @@ public class ServiceClient {
       client.getAdresses().forEach(addr -> addr.setEstPrincipale(false));
     }
 
-    adresse.setLibelle(request.getLibelle());
-    adresse.setLatitude(request.getLatitude());
-    adresse.setLongitude(request.getLongitude());
-    adresse.setDetails(request.getDetails());
-    adresse.setVille(request.getVille());
-    adresse.setQuartier(request.getQuartier());
-    adresse.setRue(request.getRue());
-    adresse.setEstPrincipale(request.getEstPrincipale());
-    adresse.setInstructionsSupplementaires(request.getInstructionsSupplementaires());
+    if (request.getLibelle() != null) {
+      adresse.setLibelle(request.getLibelle());
+    }
+    if (request.getLatitude() != null) {
+      adresse.setLatitude(request.getLatitude());
+    }
+    if (request.getLongitude() != null) {
+      adresse.setLongitude(request.getLongitude());
+    }
+    if (request.getDetails() != null) {
+      adresse.setDetails(request.getDetails());
+    }
+    if (request.getVille() != null) {
+      adresse.setVille(request.getVille());
+    }
+    if (request.getQuartier() != null) {
+      adresse.setQuartier(request.getQuartier());
+    }
+    if (request.getRue() != null) {
+      adresse.setRue(request.getRue());
+    }
+    if (request.getEstPrincipale() != null) {
+      adresse.setEstPrincipale(request.getEstPrincipale());
+    }
+    if (request.getInstructionsSupplementaires() != null) {
+      adresse.setInstructionsSupplementaires(request.getInstructionsSupplementaires());
+    }
 
     return repositoryAdresse.save(adresse);
   }

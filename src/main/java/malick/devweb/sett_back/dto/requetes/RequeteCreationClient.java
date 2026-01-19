@@ -4,11 +4,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import malick.devweb.sett_back.core.langues.francais.ConstantesGeneralesFrancais;
 import malick.devweb.sett_back.core.langues.francais.ValidationMessagesFrancais;
+import malick.devweb.sett_back.entity.validationChamps.telephone.TelephoneSenegal;
 
 @Data
 @NoArgsConstructor
@@ -17,11 +19,12 @@ import malick.devweb.sett_back.core.langues.francais.ValidationMessagesFrancais;
 public class RequeteCreationClient {
 
    @NotBlank(message = ValidationMessagesFrancais.TELEPHONE_OBLIGATOIRE)
-   @Pattern(regexp = ConstantesGeneralesFrancais.PATTERN_TELEPHONE, message = ValidationMessagesFrancais.TELEPHONE_INVALIDE)
+   @TelephoneSenegal(message = ValidationMessagesFrancais.TELEPHONE_INVALIDE)
    @Schema(description = "Numéro de téléphone sénégalais avec indicatif", example = "+221771234567")
    private String numeroTelephone;
 
    @NotBlank(message = ValidationMessagesFrancais.NOM_COMPLET_OBLIGATOIRE)
+   @Size(min = 3, max = 100, message = ValidationMessagesFrancais.NOM_COMPLET_LONGUEUR_MAX)
    @Schema(description = "Nom complet du client", example = "Jean Dupont")
    private String nomComplet;
 

@@ -18,7 +18,7 @@ L'authentification complète du système Sett Backend a été implémentée, tes
 
 ### 2. Endpoints REST (4 au total)
 
-- ✅ `POST /api/auth/request-otp` - Demander un OTP
+- ✅ `POST /api/auth/se-connecter-creer` - Demander un OTP
 - ✅ `POST /api/auth/login` - S'authentifier avec OTP
 - ✅ `POST /api/auth/refresh` - Rafraîchir le token
 - ✅ `POST /api/auth/logout` - Se déconnecter
@@ -150,7 +150,7 @@ Description: Spécification complète de l'API (format YAML)
 ### 1. Demander un OTP
 
 ```bash
-curl -X POST http://localhost:8099/api/auth/request-otp \
+curl -X POST http://localhost:8099/api/auth/se-connecter-creer \
   -H "Content-Type: application/json" \
   -d '{"identifiant": "user@example.com"}'
 

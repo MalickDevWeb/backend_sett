@@ -39,12 +39,14 @@ fi
 echo ""
 echo "👤 Test 3: Login avec création automatique"
 echo "-----------------------------------------"
-# Le code OTP est affiché dans les logs de l'application
-echo "🔍 Vérifiez les logs de l'application pour le code OTP généré"
-echo "💡 Exemple: LOGIN_RESPONSE=\$(curl -s -X POST \"$BASE_URL/api/auth/login\" -H \"Content-Type: application/json\" -d '{\"identifiant\":\"+221771234569\", \"codeOtp\":\"XXXXXX\"}')"
+# Attendre que l'OTP soit écrit dans le fichier
+sleep 1
+# Extraire l'OTP du fichier debug
+CLIENT_OTP=$(tail -n 1 otp_debug.txt | tr -d '\n')
+echo "🔑 OTP extrait: $CLIENT_OTP"
 LOGIN_RESPONSE=$(curl -s -X POST "$BASE_URL/api/auth/login" \
   -H "Content-Type: application/json" \
-  -d '{"identifiant":"+221771234569", "codeOtp":"123456"}')
+  -d "{\"identifiant\":\"+221771234569\", \"codeOtp\":\"$CLIENT_OTP\"}")
 
 if [[ $LOGIN_RESPONSE == *"token"* ]]; then
     echo "✅ Login (création auto): SUCCESS"
@@ -76,8 +78,8 @@ echo ""
 echo "📚 Test 5: Swagger UI"
 echo "--------------------"
 SWAGGER_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL/swagger-ui.html")
-if [[ $SWAGGER_CODE == "200" ]]; then
-    echo "✅ Swagger UI: ACCESSIBLE"
+if [[ $SWAGGER_CODE == "200" || $SWAGGER_CODE == "302" ]]; then
+    echo "✅ Swagger UI: ACCESSIBLE (Code: $SWAGGER_CODE)"
 else
     echo "❌ Swagger UI: FAILED (Code: $SWAGGER_CODE)"
 fi

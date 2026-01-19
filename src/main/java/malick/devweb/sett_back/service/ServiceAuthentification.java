@@ -7,6 +7,7 @@ import malick.devweb.sett_back.dto.requetes.RequeteInitAuthentification;
 import malick.devweb.sett_back.entity.Admin;
 import malick.devweb.sett_back.entity.Agent;
 import malick.devweb.sett_back.entity.Client;
+import malick.devweb.sett_back.repository.AdminRepository;
 import malick.devweb.sett_back.entity.OTP;
 import malick.devweb.sett_back.entity.RoleUtilisateur;
 import malick.devweb.sett_back.entity.enums.RoleUtilisateurEnum;
@@ -51,6 +52,9 @@ public class ServiceAuthentification {
 
   @Autowired
   private ClientRepository clientRepository;
+
+  @Autowired
+  private AdminRepository adminRepository;
 
   @Autowired
   private RoleUtilisateurRepository roleUtilisateurRepository;
@@ -107,7 +111,11 @@ public class ServiceAuthentification {
         // Si c'est un email, on ne peut pas envoyer SMS, donc on utilise un numéro
         // temporaire
         // En production, il faudrait demander le numéro de téléphone séparément
-        numeroTelephone = "+221771234567"; // Numéro temporaire pour les tests
+        if (identifiant.contains("admin")) {
+          numeroTelephone = "+221771234568"; // Numéro temporaire pour les admins
+        } else {
+          numeroTelephone = "+221771234567"; // Numéro temporaire pour les autres emails
+        }
         email = identifiant;
       } else {
         numeroTelephone = identifiant;
@@ -126,18 +134,26 @@ public class ServiceAuthentification {
   }
 
   /**
+   * Crée automatiquement un client ou admin lors de l'inscription
+   */
+  private UtilisateurAbstrait creerUtilisateurAutomatiquement(String identifiant, String numeroTelephone) {
+    if (identifiant.contains("@") && identifiant.contains("admin")) {
+      // Créer un admin si l'email contient "admin"
+      return creerAdminAutomatiquement(identifiant, numeroTelephone);
+    } else {
+      // Créer un client sinon
+      return creerClientAutomatiquement(identifiant, numeroTelephone);
+    }
+  }
+
+  /**
    * Crée automatiquement un client lors de l'inscription
    */
-  private Client creerClientAutomatiquement(String identifiant) {
+  private Client creerClientAutomatiquement(String identifiant, String numeroTelephone) {
     Client client;
 
     if (identifiant.contains("@")) {
-      // C'est un email : générer un numéro de téléphone temporaire
-      String numeroTelephone;
-      do {
-        numeroTelephone = "+22177" + String.format("%07d", (int) (Math.random() * 10000000));
-      } while (clientRepository.existsByNumeroTelephone(numeroTelephone));
-
+      // C'est un email : utiliser le numéro de téléphone fourni
       client = new Client("Utilisateur", identifiant, numeroTelephone);
     } else {
       // C'est un numéro de téléphone : générer un email temporaire
@@ -146,7 +162,7 @@ public class ServiceAuthentification {
         email = "user" + String.format("%06d", (int) (Math.random() * 1000000)) + "@temp.sett.sn";
       } while (utilisateurRepository.findByEmail(email).isPresent());
 
-      client = new Client("Utilisateur", email, identifiant);
+      client = new Client("Utilisateur", email, numeroTelephone);
     }
 
     client.verifierCompte(); // Marquer comme vérifié car l'OTP a été validé
@@ -157,6 +173,22 @@ public class ServiceAuthentification {
     client.ajouterRole(roleClient);
 
     return clientRepository.save(client);
+  }
+
+  /**
+   * Crée automatiquement un admin lors de l'inscription
+   */
+  private Admin creerAdminAutomatiquement(String email, String numeroTelephone) {
+    Admin admin = new Admin("Administrateur", email, "admin123"); // Mot de passe temporaire
+    admin.setNumeroTelephone(numeroTelephone);
+    admin.promouvoirSuperAdmin(); // Donner tous les droits
+
+    // Assigner le rôle ADMIN
+    RoleUtilisateur roleAdmin = roleUtilisateurRepository.findByRole(RoleUtilisateurEnum.ADMIN)
+        .orElseThrow(() -> new RuntimeException("Rôle ADMIN non trouvé"));
+    admin.ajouterRole(roleAdmin);
+
+    return adminRepository.save(admin);
   }
 
   /**
@@ -184,7 +216,8 @@ public class ServiceAuthentification {
 
       utilisateur.ajouterRole(roleParDefaut);
       utilisateurRepository.save(utilisateur);
-      System.out.println("✅ Rôle " + roleParDefaut.getRole() + " assigné à l'utilisateur existant: " + utilisateur.getEmail());
+      System.out.println(
+          "✅ Rôle " + roleParDefaut.getRole() + " assigné à l'utilisateur existant: " + utilisateur.getEmail());
     }
   }
 
@@ -200,9 +233,20 @@ public class ServiceAuthentification {
     UtilisateurAbstrait utilisateur;
 
     if (!utilisateurOpt.isPresent()) {
-      // Utilisateur n'existe pas : créer automatiquement un client
-      utilisateur = creerClientAutomatiquement(requete.getIdentifiant());
-      System.out.println("✅ Nouveau client créé automatiquement: " + utilisateur.getEmail());
+      // Utilisateur n'existe pas : créer automatiquement un utilisateur (client ou admin)
+      // Déterminer le numéro de téléphone comme dans initialiserAuthentification
+      String numeroTelephone;
+      if (requete.getIdentifiant().contains("@")) {
+        if (requete.getIdentifiant().contains("admin")) {
+          numeroTelephone = "+221771234568"; // Numéro temporaire pour les admins
+        } else {
+          numeroTelephone = "+221771234567"; // Pour les autres emails
+        }
+      } else {
+        numeroTelephone = requete.getIdentifiant();
+      }
+      utilisateur = creerUtilisateurAutomatiquement(requete.getIdentifiant(), numeroTelephone);
+      System.out.println("✅ Nouvel utilisateur créé automatiquement: " + utilisateur.getEmail() + " (" + utilisateur.getTypeUtilisateur() + ")");
     } else {
       utilisateur = utilisateurOpt.get();
       // Assigner un rôle par défaut si l'utilisateur n'en a pas

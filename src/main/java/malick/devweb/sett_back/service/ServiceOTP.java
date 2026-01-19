@@ -55,6 +55,13 @@ public class ServiceOTP {
       // En développement, afficher le code pour les tests
       System.out.println("🔐 OTP généré: " + code + " pour " + numeroTelephone);
 
+      // Écrire dans un fichier pour les tests automatisés
+      try {
+        java.nio.file.Files.write(java.nio.file.Paths.get("otp_debug.txt"), (code + "\n").getBytes(), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+      } catch (Exception e) {
+        // Ignorer les erreurs d'écriture
+      }
+
       // TODO: En production, intégrer un service SMS réel
       // serviceNotification.envoyerSMS(numeroTelephone, "Votre code OTP: " + code);
 

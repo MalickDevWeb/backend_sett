@@ -16,11 +16,11 @@
 
 ```
 1. Demander OTP
-   POST /api/auth/request-otp
-   {
-     "identifiant": "user@example.com"
-   }
-   ↓ Retour: "OTP envoyé avec succès"
+    POST /api/auth/se-connecter-creer
+    {
+      "identifiant": "user@example.com"
+    }
+    ↓ Retour: "OTP envoyé avec succès"
 
 2. S'authentifier avec OTP
    POST /api/auth/login
@@ -49,7 +49,7 @@
 
 ### 1️⃣ Demander un OTP (SMS/Email)
 
-**Endpoint**: `POST /api/auth/request-otp`
+**Endpoint**: `POST /api/auth/se-connecter-creer`
 
 **Description**: Envoie un code OTP (One-Time Password) par SMS/Email pour l'authentification. Le code expire après 5 minutes.
 
@@ -283,7 +283,7 @@ curl -X GET http://localhost:8099/api/protected-endpoint \
 **Demander un OTP**:
 
 ```bash
-curl -X POST http://localhost:8099/api/auth/request-otp \
+curl -X POST http://localhost:8099/api/auth/se-connecter-creer \
   -H "Content-Type: application/json" \
   -d '{"identifiant": "user@example.com"}'
 ```

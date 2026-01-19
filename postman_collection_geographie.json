@@ -1,0 +1,453 @@
+{
+  "info": {
+    "name": "API Géographique Sénégal - Collection Complète",
+    "description": "Collection Postman pour tester tous les endpoints géographiques",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8099",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 AUTHENTIFICATION",
+      "item": [
+        {
+          "name": "Créer compte test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomComplet\": \"Test Géographie\",\n  \"email\": \"test@geo.com\",\n  \"numeroTelephone\": \"+221771234567\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients"]
+            }
+          }
+        },
+        {
+          "name": "Se connecter (obtenir token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('jwt_token', response.token);",
+                  "    console.log('Token JWT obtenu:', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@geo.com\",\n  \"motDePasse\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏙️ GÉOGRAPHIE - BASE DE DONNÉES",
+      "item": [
+        {
+          "name": "Lister toutes les villes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/villes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "villes"]
+            }
+          }
+        },
+        {
+          "name": "Lister quartiers Dakar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/quartiers/Dakar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "quartiers", "Dakar"]
+            }
+          }
+        },
+        {
+          "name": "Lister quartiers Thiès",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/quartiers/Thiès",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "quartiers", "Thiès"]
+            }
+          }
+        },
+        {
+          "name": "Lister quartiers Touba",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/quartiers/Touba",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "quartiers", "Touba"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔍 RECHERCHE ET VALIDATION",
+      "item": [
+        {
+          "name": "Rechercher 'Dakar Plateau'",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/search?q=Dakar+Plateau&limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Dakar Plateau"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechercher 'Touba'",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/search?q=Touba&limit=3",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Touba"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reverse geocoding - Plateau Dakar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/reverse?lat=14.6937&lon=-17.4441",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "reverse"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "14.6937"
+                },
+                {
+                  "key": "lon",
+                  "value": "-17.4441"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reverse geocoding - Touba",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/reverse?lat=14.8667&lon=-15.8833",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "reverse"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "14.8667"
+                },
+                {
+                  "key": "lon",
+                  "value": "-15.8833"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Validation GPS - Dakar (valide)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/validate-coordinates?lat=14.6937&lon=-17.4441",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "validate-coordinates"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "14.6937"
+                },
+                {
+                  "key": "lon",
+                  "value": "-17.4441"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Validation GPS - Paris (invalide)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/validate-coordinates?lat=48.8566&lon=2.3522",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "validate-coordinates"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "48.8566"
+                },
+                {
+                  "key": "lon",
+                  "value": "2.3522"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏠 ADRESSES CLIENTS",
+      "item": [
+        {
+          "name": "Ajouter adresse Dakar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libelle\": \"Adresse Dakar Test\",\n  \"latitude\": 14.6937,\n  \"longitude\": -17.4441,\n  \"ville\": \"Dakar\",\n  \"quartier\": \"Plateau\",\n  \"details\": \"Test validation géographique Dakar\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clients/adresses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients", "adresses"]
+            }
+          }
+        },
+        {
+          "name": "Ajouter adresse Touba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libelle\": \"Adresse Touba Test\",\n  \"latitude\": 14.8667,\n  \"longitude\": -15.8833,\n  \"ville\": \"Touba\",\n  \"quartier\": \"Grande Mosquée de Touba\",\n  \"details\": \"Test validation géographique Touba\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clients/adresses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients", "adresses"]
+            }
+          }
+        },
+        {
+          "name": "Ajouter adresse invalide (Paris)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libelle\": \"Adresse Invalide\",\n  \"latitude\": 48.8566,\n  \"longitude\": 2.3522,\n  \"ville\": \"Paris\",\n  \"quartier\": \"Centre\",\n  \"details\": \"Test coordonnées invalides\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clients/adresses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients", "adresses"]
+            }
+          }
+        },
+        {
+          "name": "Lister mes adresses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clients/adresses",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients", "adresses"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 STATISTIQUES ET MONITORING",
+      "item": [
+        {
+          "name": "Statistiques géographiques",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geographie/statistics",
+              "host": ["{{base_url}}"],
+              "path": ["api", "geographie", "statistics"]
+            }
+          }
+        },
+        {
+          "name": "Health check application",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/actuator/health",
+              "host": ["{{base_url}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

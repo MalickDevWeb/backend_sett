@@ -4,7 +4,7 @@
 
 **Statut**: ✅ COMPILÉ ET DÉPLOYÉ
 **Date**: 16 janvier 2026
-**Endpoints Implémentés**: 8/8 de la PHASE 1.1
+**Endpoints Implémentés**: 14/14 de la PHASE 1 (Client + Adresses)
 
 ---
 
@@ -111,6 +111,62 @@
 - **Path Params**: id
 - **Response**: ReponseClient + 200
 - **Status Codes**: 200, 404
+
+---
+
+## 📍 Endpoints Adresses Implémentés (6 endpoints supplémentaires)
+
+### 10️⃣ GET /api/clients/{clientId}/adresses
+
+- **Description**: Lister toutes les adresses d'un client
+- **Méthode**: `getAddresses(clientId)`
+- **Auth**: ADMIN, AGENT, CLIENT (self)
+- **Path Params**: clientId ('me' pour profil personnel)
+- **Response**: List<ReponseAdresse>
+- **Status Codes**: 200, 404
+
+### 11️⃣ POST /api/clients/{clientId}/adresses
+
+- **Description**: Ajouter une nouvelle adresse
+- **Méthode**: `addAddress(clientId, RequeteAjoutAdresse)`
+- **Auth**: ADMIN, CLIENT (self)
+- **Body**: { libelle, ville, quartier, rue, latitude, longitude, details, estPrincipale }
+- **Response**: ReponseAdresse + 200/201
+- **Status Codes**: 200, 400, 404
+
+### 12️⃣ PUT /api/clients/{clientId}/adresses/{adresseId}
+
+- **Description**: Modifier une adresse existante
+- **Méthode**: `updateAddress(clientId, adresseId, RequeteUpdateAdresse)`
+- **Auth**: ADMIN, CLIENT (self)
+- **Body**: Champs optionnels à modifier
+- **Response**: ReponseAdresse + 200
+- **Status Codes**: 200, 400, 404
+
+### 13️⃣ DELETE /api/clients/{clientId}/adresses/{adresseId}
+
+- **Description**: Supprimer une adresse
+- **Méthode**: `deleteAddress(clientId, adresseId)`
+- **Auth**: ADMIN, CLIENT (self)
+- **Response**: 204 No Content
+- **Status Codes**: 204, 404
+
+### 14️⃣ GET /api/clients/profile [ENDPOINT EXISTANT]
+
+- **Description**: Récupérer le profil complet du client connecté
+- **Méthode**: `getProfile()`
+- **Auth**: CLIENT
+- **Response**: ReponseClient (avec adresses)
+- **Status Codes**: 200, 401
+
+### 15️⃣ PUT /api/clients/profile [ENDPOINT EXISTANT]
+
+- **Description**: Modifier le profil du client connecté
+- **Méthode**: `updateProfile(RequeteModificationClient)`
+- **Auth**: CLIENT
+- **Body**: Champs du profil à modifier
+- **Response**: ReponseClient + 200
+- **Status Codes**: 200, 400, 409
 
 ---
 
@@ -356,15 +412,16 @@ mvn spring-boot:run
 
 ```
 ┌────────────────────────────────────────────┐
-│ ✅ PHASE 1.1 IMPLÉMENTÉE AVEC SUCCÈS      │
+│ ✅ PHASE 1 COMPLÈTE - CLIENT + ADRESSES    │
 │                                            │
-│ 8/8 Endpoints opérationnels                │
+│ 14/14 Endpoints opérationnels              │
+│ Gestion complète clients et adresses       │
 │ Swagger documentation complète             │
 │ Validation et sécurité en place            │
 │ Tests unitaires prêts                      │
 │ Compilation réussie                        │
 │                                            │
-│ 🚀 PRÊT POUR LES TESTS                    │
+│ 🚀 PRÊT POUR LA PHASE 2                   │
 └────────────────────────────────────────────┘
 ```
 

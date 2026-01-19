@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import com.github.javafaker.Faker;
 import malick.devweb.sett_back.entity.Agent;
+import malick.devweb.sett_back.core.enums.StatutAgent;
 
 public class AgentFactory {
 
@@ -47,7 +48,7 @@ public class AgentFactory {
     );
 
     // Statut
-    agent.setStatut(faker.options().option("DISPONIBLE", "OCCUPE", "INDISPONIBLE"));
+    agent.setStatut(faker.options().option(StatutAgent.ACTIF, StatutAgent.SUSPENDU, StatutAgent.EN_CONGE));
 
     // Véhicule sénégalais
     String vehicule = vehiculesSenegal[faker.number().numberBetween(0, vehiculesSenegal.length)];

@@ -51,4 +51,5 @@ public class ValidationMessagesFrancais {
     public static final String RESERVATION_DEJA_EXISTANTE = "Une réservation existe déjà à cette date et heure";
     public static final String SERVICE_NON_DISPONIBLE = "Ce service n'est pas disponible";
     public static final String AGENT_NON_DISPONIBLE = "Cet agent n'est pas disponible à cette date";
+    public static final String PREFERENCES_CONTACT_INVALIDE = "Le format des préférences de contact est invalide (JSON attendu)";
 }

@@ -133,7 +133,7 @@ curl -X POST "http://localhost:8099/api/auth/refresh?refreshToken=VOTRE_REFRESH_
 **Se déconnecter**
 
 **Description :**
-Invalide la session utilisateur côté serveur.
+Nettoie la session utilisateur côté serveur. **⚠️ IMPORTANT :** Dans un système JWT stateless, le token reste valide côté client jusqu'à expiration (24h). Cette endpoint nettoie seulement le contexte serveur.
 
 **Rôles requis :** Utilisateur authentifié
 
@@ -152,6 +152,12 @@ curl -X POST "http://localhost:8099/api/auth/logout" \
 ```json
 "Déconnexion réussie"
 ```
+
+**⚠️ Note importante :**
+Le token JWT reste valide côté client jusqu'à expiration. Pour une vraie "déconnexion" :
+- Supprimer le token côté client (localStorage, cookies)
+- Le token expirera automatiquement après 24h
+- Utiliser un refresh token si nécessaire
 
 ---
 
@@ -244,7 +250,25 @@ curl -X PUT "http://localhost:8099/api/clients/profile" \
 
 **Erreurs possibles :**
 - `400` : Données invalides
+  ```json
+  {
+    "timestamp": "2026-01-17T19:21:48.567Z",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "Cet email est déjà utilisé",
+    "type": "BUSINESS_VALIDATION_ERROR"
+  }
+  ```
 - `409` : Email ou téléphone déjà utilisé
+  ```json
+  {
+    "timestamp": "2026-01-17T19:21:48.567Z",
+    "status": 409,
+    "error": "Conflict",
+    "message": "Cet email est déjà utilisé",
+    "type": "BUSINESS_VALIDATION_ERROR"
+  }
+  ```
 
 ---
 
@@ -567,10 +591,95 @@ curl -X GET "http://localhost:8099/api/clients/adresses" \
 - **Rôles automatiques :** Nouveaux clients reçoivent `CLIENT`
 - **Sécurité :** Vérification propriétaire automatique
 - **Logs :** Tous les OTP sont tracés dans `app.log`
+- **JWT Stateless :** Les tokens restent valides côté client jusqu'à expiration, même après logout serveur
 
 ---
 
-## 📞 10. SUPPORT
+## 📋 10. EXEMPLES D'ERREURS DÉTAILLÉES
+
+Maintenant que le `GestionnaireExceptionsGlobal` est configuré, voici les **réponses d'erreur détaillées** que vous recevrez :
+
+### Erreur de Validation (400)
+```json
+{
+  "timestamp": "2026-01-17T19:21:48.567Z",
+  "status": 400,
+  "error": "Données invalides",
+  "message": "Les données fournies ne respectent pas les contraintes de validation",
+  "validationErrors": {
+    "email": "Format d'email invalide",
+    "numeroTelephone": "Le numéro de téléphone est obligatoire"
+  },
+  "type": "VALIDATION_ERROR"
+}
+```
+
+### Email Déjà Utilisé (409)
+```json
+{
+  "timestamp": "2026-01-17T19:21:48.567Z",
+  "status": 409,
+  "error": "Conflict",
+  "message": "Cet email est déjà utilisé",
+  "type": "BUSINESS_VALIDATION_ERROR"
+}
+```
+
+### Téléphone Déjà Utilisé (409)
+```json
+{
+  "timestamp": "2026-01-17T19:21:48.567Z",
+  "status": 409,
+  "error": "Conflict",
+  "message": "Ce numéro de téléphone est déjà utilisé",
+  "type": "BUSINESS_VALIDATION_ERROR"
+}
+```
+
+### Ressource Non Trouvée (404)
+```json
+{
+  "timestamp": "2026-01-17T19:21:48.567Z",
+  "status": 404,
+  "error": "Ressource non trouvée",
+  "message": "Client non trouvé avec l'ID: 123",
+  "type": "RESOURCE_NOT_FOUND"
+}
+```
+
+### Accès Refusé (403)
+```json
+{
+  "timestamp": "2026-01-17T19:21:48.567Z",
+  "status": 403,
+  "error": "Accès refusé",
+  "message": "Vous n'avez pas les permissions nécessaires pour cette action",
+  "type": "AUTHORIZATION_ERROR"
+}
+```
+
+### Token Expiré (401)
+```json
+{
+  "timestamp": "2026-01-17T19:21:48.567Z",
+  "status": 401,
+  "error": "Authentification échouée",
+  "message": "Identifiants invalides ou token expiré",
+  "type": "AUTHENTICATION_ERROR"
+}
+```
+
+## 🎯 Avantages des Erreurs Détaillées
+
+✅ **Débugging facilité** : Les développeurs savent exactement ce qui ne va pas
+✅ **Messages clairs** : Plus besoin de deviner l'erreur
+✅ **Codes HTTP appropriés** : 400, 409, 404, 403, 401 selon le type d'erreur
+✅ **Types d'erreur** : Classification des erreurs pour le traitement côté client
+✅ **Timestamps** : Traçabilité des erreurs
+
+---
+
+## 📞 11. SUPPORT
 
 Pour toute question sur ces endpoints :
 - Consulter les logs de l'application : `tail -f app.log`

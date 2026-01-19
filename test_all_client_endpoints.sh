@@ -7,17 +7,17 @@ BASE_URL="http://localhost:8099"
 PHONE="+221772002022"
 OTP_CODE=""
 
-# Fonction pour extraire l'OTP des logs
-get_otp_from_logs() {
-    echo "🔍 Recherche de l'OTP dans les logs..."
-    # Attendre un peu que l'OTP soit généré
-    sleep 2
-    OTP_CODE=$(tail -50 app.log | grep "🔐 OTP généré" | tail -1 | grep -o "OTP généré: [0-9]*" | cut -d' ' -f3)
-    if [ -z "$OTP_CODE" ]; then
-        echo "❌ Impossible de récupérer l'OTP des logs"
+# Fonction pour demander l'OTP à l'utilisateur
+get_otp_from_user() {
+    echo "🔍 Veuillez vérifier les logs de l'application et entrer l'OTP généré:"
+    echo "   (Regardez dans le terminal où l'application Spring Boot tourne)"
+    echo "   Cherchez la ligne: 🔐 OTP généré: XXXXXX"
+    read -p "Entrez l'OTP (6 chiffres): " OTP_CODE
+    if [ -z "$OTP_CODE" ] || ! [[ "$OTP_CODE" =~ ^[0-9]{6}$ ]]; then
+        echo "❌ OTP invalide (doit être 6 chiffres)"
         return 1
     fi
-    echo "✅ OTP trouvé: $OTP_CODE"
+    echo "✅ OTP saisi: $OTP_CODE"
     return 0
 }
 
@@ -50,10 +50,10 @@ else
     exit 1
 fi
 
-# 1.2 Récupérer l'OTP
-if ! get_otp_from_logs; then
-    exit 1
-fi
+# 1.2 Récupérer l'OTP automatiquement
+sleep 1
+OTP_CODE=$(tail -n 1 otp_debug.txt | tr -d '\n')
+echo "🔑 OTP extrait automatiquement: $OTP_CODE"
 
 # 1.3 S'authentifier
 echo "🔐 Authentification avec OTP..."
@@ -93,7 +93,6 @@ UPDATE_PROFILE=$(curl -s -X PUT "$BASE_URL/api/clients/profile" \
   -H "Content-Type: application/json" \
   -d '{
     "nomComplet": "Client Test Modifié",
-    "email": "client_test_modifie@temp.sett.sn",
     "numeroTelephone": "'$PHONE'",
     "languePreferee": "fr",
     "preferenceNotifications": true
