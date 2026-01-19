@@ -21,6 +21,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -220,5 +221,81 @@ public class ServiceReservation {
     }
 
     return repositoryReservation.save(reservation);
+  }
+
+  // ============================
+  // MÉTHODES DE MAPPING
+  // ============================
+
+  public ReponseReservation mapToReponseReservation(Reservation reservation) {
+    ReponseReservation response = new ReponseReservation();
+
+    response.setId(reservation.getId());
+    response.setNumeroReservation(reservation.getNumeroReservation());
+
+    // Client simplifié
+    if (reservation.getClient() != null) {
+      response.setClient(new ReponseReservation.ReponseClientSimple(
+          reservation.getClient().getId().toString(),
+          reservation.getClient().getNomComplet(),
+          reservation.getClient().getEmail(),
+          reservation.getClient().getNumeroTelephone()
+      ));
+    }
+
+    // Service simplifié
+    if (reservation.getService() != null) {
+      response.setService(new ReponseReservation.ReponseServiceSimple(
+          reservation.getService().getId(),
+          reservation.getService().getTitre(),
+          reservation.getService().getDescription(),
+          reservation.getService().getPrixBase()
+      ));
+    }
+
+    // Options simplifiées (TODO: implémenter récupération des options)
+    response.setOptions(List.of());
+
+    // Adresse
+    if (reservation.getAdresse() != null) {
+      response.setAdresse(new ReponseReservation.ReponseAdresseReservation(
+          reservation.getAdresse().getLatitude(),
+          reservation.getAdresse().getLongitude(),
+          reservation.getAdresse().getDetails(),
+          reservation.getAdresse().getVille(),
+          reservation.getAdresse().getQuartier(),
+          reservation.getAdresse().getRue(),
+          reservation.getAdresse().getInstructions()
+      ));
+    }
+
+    response.setDatePlanifiee(reservation.getDatePlanifiee());
+    response.setDateDebutReelle(reservation.getDateDebutReelle());
+    response.setDateFinReelle(reservation.getDateFinReelle());
+    response.setStatut(reservation.getStatut());
+    response.setPrixTotal(reservation.getPrixTotal());
+    response.setStatutPaiement(reservation.getStatutPaiement());
+    response.setMethodePaiement(reservation.getMethodePaiement());
+
+    // Agent simplifié
+    if (reservation.getAgent() != null) {
+      response.setAgent(new ReponseReservation.ReponseAgentSimple(
+          reservation.getAgent().getId().toString(),
+          reservation.getAgent().getNomComplet(),
+          reservation.getAgent().getNumeroTelephone(),
+          reservation.getAgent().getEmail()
+      ));
+    }
+
+    response.setNotesClient(reservation.getNotesClient());
+    response.setNotesInternes(reservation.getNotesInternes());
+    response.setNoteService(reservation.getNoteService());
+    response.setCommentaireService(reservation.getCommentaireService());
+    response.setRaisonAnnulation(reservation.getRaisonAnnulation());
+    response.setDateCreation(reservation.getDateCreation());
+    response.setDateModification(reservation.getDateModification());
+    response.setDateModificationStatut(reservation.getDateModificationStatut());
+
+    return response;
   }
 }

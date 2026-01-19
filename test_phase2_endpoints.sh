@@ -24,10 +24,13 @@ ADMIN_OTP_RESPONSE=$(curl -s -X POST "$BASE_URL/api/auth/se-connecter-creer" \
 
 if echo "$ADMIN_OTP_RESPONSE" | grep -q "OTP envoyé"; then
     echo "✅ OTP admin demandé avec succès"
-    # Pour les tests, utiliser un OTP fixe
-    ADMIN_OTP="458416"
+    # Extraire l'OTP depuis les logs
+    sleep 1
+    ADMIN_OTP=$(tail -n 1 otp_debug.txt | tr -d '\n')
+    echo "🔑 OTP admin extrait: $ADMIN_OTP"
 else
     echo "❌ Échec demande OTP admin: $ADMIN_OTP_RESPONSE"
+    exit 1
 fi
 
 # Authentification admin
@@ -41,14 +44,15 @@ if echo "$ADMIN_AUTH_RESPONSE" | grep -q "token"; then
     echo "🔑 Token admin obtenu"
 else
     echo "❌ Échec authentification admin: $ADMIN_AUTH_RESPONSE"
+    exit 1
 fi
 
 # Fonction pour obtenir l'OTP depuis les logs
 get_otp_from_logs() {
     echo "🔍 Récupération de l'OTP depuis les logs..."
-    # Pour les tests, utiliser un OTP fixe ou extraire du dernier log
-    # En production, lire depuis app.log
-    OTP_CODE="615401"  # OTP du dernier test visible dans les logs
+    # Extraire l'OTP depuis le fichier debug
+    sleep 1
+    OTP_CODE=$(tail -n 1 otp_debug.txt | tr -d '\n')
     echo "✅ OTP trouvé: $OTP_CODE"
 }
 

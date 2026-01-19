@@ -42,10 +42,11 @@ public class ControleurReservation {
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('ADMIN', 'AGENT') or @securityService.isReservationOwner(#id)")
   @Operation(summary = "Récupérer une réservation", description = "Récupère les détails d'une réservation spécifique")
-  public ResponseEntity<Reservation> getReservationById(
+  public ResponseEntity<ReponseReservation> getReservationById(
       @Parameter(description = "ID de la réservation", required = true) @PathVariable UUID id) {
     Reservation reservation = serviceReservation.getReservationById(id);
-    return ResponseEntity.ok(reservation);
+    ReponseReservation response = serviceReservation.mapToReponseReservation(reservation);
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/clients/{clientId}/reservations")
@@ -85,10 +86,11 @@ public class ControleurReservation {
   @PostMapping
   @PreAuthorize("hasAnyRole('ADMIN', 'CLIENT')")
   @Operation(summary = "Créer une réservation", description = "Crée une nouvelle réservation de service")
-  public ResponseEntity<Reservation> createReservation(
+  public ResponseEntity<ReponseReservation> createReservation(
       @Valid @RequestBody RequeteCreationReservation request) {
     Reservation reservation = serviceReservation.creerReservation(request);
-    return ResponseEntity.status(HttpStatus.CREATED).body(reservation);
+    ReponseReservation response = serviceReservation.mapToReponseReservation(reservation);
+    return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
 
   // ============================

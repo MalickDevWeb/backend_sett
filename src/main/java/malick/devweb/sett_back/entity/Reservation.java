@@ -1,5 +1,6 @@
 package malick.devweb.sett_back.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -29,10 +30,12 @@ public class Reservation {
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "client_id", nullable = false)
+  @JsonIgnore
   private Client client;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "service_id", nullable = false)
+  @JsonIgnore
   private Service service;
 
   @ElementCollection
@@ -68,6 +71,7 @@ public class Reservation {
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "agent_id")
+  @JsonIgnore
   private Agent agent;
 
   @Column(name = "notes_client", length = 1000)
@@ -95,9 +99,11 @@ public class Reservation {
   private LocalDateTime dateModificationStatut;
 
   @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  @JsonIgnore
   private Paiement paiement;
 
   @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL)
+  @JsonIgnore
   private List<Notification> notifications = new ArrayList<>();
 
   // ============================
