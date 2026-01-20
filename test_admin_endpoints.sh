@@ -4,8 +4,8 @@
 # Utilisation: ./test_admin_endpoints.sh
 
 BASE_URL="http://localhost:8099"
-ADMIN_PHONE="+221771234567"
-ADMIN_EMAIL="admin.test@sett.sn"
+ADMIN_PHONE="+221771234568"
+ADMIN_EMAIL="admin@test.sett.sn"
 
 echo "🔧 TEST RAPIDE ENDPOINTS ADMIN"
 echo "=============================="

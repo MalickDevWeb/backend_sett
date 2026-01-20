@@ -1,0 +1,361 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------------< [0;36mmalick.devweb:sett_back[0;1m >-----------------------[m
+[[1;34mINFO[m] [1mBuilding sett_back 0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m>>> [0;32mspring-boot-maven-plugin:4.0.1:run[m [1m(default-cli)[0;1m > [0;1mtest-compile[m @ [36msett_back[0;1m >>>[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36msett_back[0;1m ---[m
+[[1;34mINFO[m] Copying 4 resources from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 2 resources from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.1:compile[m [1m(default-compile)[m @ [36msett_back[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged source code[m.
+[[1;34mINFO[m] Compiling 202 source files with javac [debug parameters release 17] to target/classes
+[[1;34mINFO[m] /home/pmt/Rerservation_bakary/sett_back/src/main/java/malick/devweb/sett_back/entity/Agent.java: /home/pmt/Rerservation_bakary/sett_back/src/main/java/malick/devweb/sett_back/entity/Agent.java uses or overrides a deprecated API.
+[[1;34mINFO[m] /home/pmt/Rerservation_bakary/sett_back/src/main/java/malick/devweb/sett_back/entity/Agent.java: Recompile with -Xlint:deprecation for details.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36msett_back[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/test/resources to target/test-classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.1:testCompile[m [1m(default-testCompile)[m @ [36msett_back[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged dependency[m.
+[[1;34mINFO[m] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m<<< [0;32mspring-boot-maven-plugin:4.0.1:run[m [1m(default-cli)[0;1m < [0;1mtest-compile[m @ [36msett_back[0;1m <<<[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mspring-boot-maven-plugin:4.0.1:run[m [1m(default-cli)[m @ [36msett_back[0;1m ---[m
+[[1;34mINFO[m] Attaching agents: []
+DB_HOST=ep-noisy-block-ahfxi1yj.c-3.us-east-1.aws.neon.tech
+DB_NAME=sett_db
+DB_USER=neondb_owner
+DB_PASSWORD=npg_IRW0OBCrpY1w
+DB_HOST=ep-noisy-block-ahfxi1yj.c-3.us-east-1.aws.neon.tech
+DB_NAME=sett_db
+DB_USER=neondb_owner
+DB_PASSWORD=npg_IRW0OBCrpY1w
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-01-19T21:10:15.220Z  INFO 728857 --- [sett_back] [  restartedMain] m.devweb.sett_back.SettBackApplication   : Starting SettBackApplication using Java 17.0.17 with PID 728857 (/home/pmt/Rerservation_bakary/sett_back/target/classes started by pmt in /home/pmt/Rerservation_bakary/sett_back)
+2026-01-19T21:10:15.222Z DEBUG 728857 --- [sett_back] [  restartedMain] m.devweb.sett_back.SettBackApplication   : Running with Spring Boot v4.0.1, Spring v7.0.2
+2026-01-19T21:10:15.222Z  INFO 728857 --- [sett_back] [  restartedMain] m.devweb.sett_back.SettBackApplication   : The following 1 profile is active: "dev"
+2026-01-19T21:10:15.262Z  INFO 728857 --- [sett_back] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-01-19T21:10:15.831Z  INFO 728857 --- [sett_back] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-19T21:10:15.878Z  INFO 728857 --- [sett_back] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 42 ms. Found 19 JPA repository interfaces.
+2026-01-19T21:10:16.232Z  INFO 728857 --- [sett_back] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8099 (http)
+2026-01-19T21:10:16.242Z  INFO 728857 --- [sett_back] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-19T21:10:16.242Z  INFO 728857 --- [sett_back] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-01-19T21:10:16.262Z  INFO 728857 --- [sett_back] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1000 ms
+2026-01-19T21:10:16.333Z  INFO 728857 --- [sett_back] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-01-19T21:10:16.365Z  INFO 728857 --- [sett_back] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-01-19T21:10:16.607Z  INFO 728857 --- [sett_back] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-19T21:10:16.625Z  INFO 728857 --- [sett_back] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-19T21:10:19.397Z  INFO 728857 --- [sett_back] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@29f85568
+2026-01-19T21:10:19.399Z  INFO 728857 --- [sett_back] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-19T21:10:20.696Z  INFO 728857 --- [sett_back] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://ep-noisy-block-ahfxi1yj.c-3.us-east-1.aws.neon.tech:5432/sett_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.7
+	Default catalog/schema: sett_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-19T21:10:21.457Z  INFO 728857 --- [sett_back] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-19T21:10:38.899Z  INFO 728857 --- [sett_back] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-19T21:10:39.066Z  INFO 728857 --- [sett_back] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-19T21:10:39.484Z DEBUG 728857 --- [sett_back] [  restartedMain] m.d.s.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+2026-01-19T21:10:40.687Z  INFO 728857 --- [sett_back] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2026-01-19T21:10:41.720Z  WARN 728857 --- [sett_back] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-19T21:10:41.883Z DEBUG 728857 --- [sett_back] [  restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-01-19T21:10:41.987Z DEBUG 728857 --- [sett_back] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 102 mappings in 'requestMappingHandlerMapping'
+2026-01-19T21:10:42.017Z DEBUG 728857 --- [sett_back] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**, /swagger-ui*/*swagger-initializer.js, /swagger-ui*/**] in 'resourceHandlerMapping'
+2026-01-19T21:10:42.035Z DEBUG 728857 --- [sett_back] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-01-19T21:10:42.064Z DEBUG 728857 --- [sett_back] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-01-19T21:10:42.287Z  INFO 728857 --- [sett_back] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8099 (http) with context path '/'
+2026-01-19T21:10:42.292Z  INFO 728857 --- [sett_back] [  restartedMain] m.devweb.sett_back.SettBackApplication   : Started SettBackApplication in 27.683 seconds (process running for 28.437)
+🌱 Initialisation des rôles et permissions...
+   📝 Permission créée: CREER_UTILISATEUR
+   📝 Permission créée: MODIFIER_UTILISATEUR
+   📝 Permission créée: SUPPRIMER_UTILISATEUR
+   📝 Permission créée: VOIR_STATISTIQUES
+   📝 Permission créée: GERER_STOCK
+   👤 Rôle créé: ADMIN avec 5 permissions
+   👤 Rôle créé: CLIENT avec 0 permissions
+   👤 Rôle créé: AGENT avec 1 permissions
+✅ Rôles et permissions initialisés avec succès!
+👨‍💼 Seeding des administrateurs...
+✅ Admin de test créé : admin@test.sett.sn / +221771234568
+⚠️ Admin déjà existant : rokhi.ndoye@admin.sett.sn / +221775605757
+✅ 10 admins uniques insérés dans la base !
+✅ 10 promotions créées !
+✅ 10 agents uniques insérés dans la base !
+⚠️ Pas de clients pour créer des notifications.
+✅ Paramètres système initialisés avec succès !
+🚀 Démarrage du seeding maître...
+✅ Client de test créé : test@example.com / +221771234567
+⏸️ Seeding maître mis en pause - Aucun seeding effectué
+📊 Statistiques actuelles :
+   - Paramètres : 3
+   - Admins : 10
+   - Agents : 10
+   - Clients : 1
+   - Services : 0
+   - Réservations : 0
+   - Paiements : 0
+   - Notifications : 0
+   - Promotions : 10
+   - OTP : 0
+⚠️ Pas de réservations pour créer des paiements.
+✅ Service créé : Nettoyage Restaurant avec 2 options
+✅ Service créé : Nettoyage Vêtements avec 4 options
+✅ Service créé : Nettoyage Après Anniversaire avec 1 options
+✅ Service créé : Nettoyage Restaurant avec 1 options
+✅ Service créé : Nettoyage Vitrines avec 4 options
+✅ Service créé : Nettoyage Après Baptême avec 1 options
+✅ Service créé : Nettoyage Vitrines avec 1 options
+✅ Service créé : Nettoyage Intérieur Complet avec 2 options
+✅ Service créé : Nettoyage Vêtements avec 4 options
+✅ Service créé : Désinfection Complète avec 1 options
+✅ Service créé : Nettoyage Après Baptême avec 1 options
+✅ Service créé : Nettoyage Après Mariage avec 1 options
+✅ Service créé : Nettoyage Après Baptême avec 4 options
+✅ Service créé : Nettoyage Hôtel avec 2 options
+✅ Service créé : Lavage Voiture - 4x4 avec 2 options
+✅ Service créé : Nettoyage Bureau - Petit avec 4 options
+✅ Service créé : Nettoyage Ecole avec 1 options
+✅ Service créé : Nettoyage Après Déménagement avec 3 options
+✅ Service créé : Nettoyage Salle de Conférence avec 3 options
+✅ Service créé : Nettoyage Chaussures avec 3 options
+✅ 20 services avec leurs options créés !
+✅ 2 OTP créés pour les clients !
+⚠️ Client de test déjà existant : test@example.com
+⚠️ Client déjà existant : abdoulaye.diop@client.sett.sn / +221778419387
+⚠️ Client déjà existant : kharagne.fall@client.sett.sn / +221775703312
+⚠️ Client déjà existant : sokhna.sarr@client.sett.sn / +221777663347
+⚠️ Client déjà existant : kharagne.sarr@client.sett.sn / +221779464494
+⚠️ Client déjà existant : sokhna.sarr@client.sett.sn / +221771429162
+⚠️ Client déjà existant : abdoulaye.diop@client.sett.sn / +221770103706
+⚠️ Client déjà existant : kharagne.fall@client.sett.sn / +221772012949
+⚠️ Client déjà existant : sokhna.sarr@client.sett.sn / +221778171724
+⚠️ Client déjà existant : sokhna.sarr@client.sett.sn / +221773215710
+⚠️ Client déjà existant : kharagne.thiam@client.sett.sn / +221778277216
+✅ 11 clients uniques insérés dans la base avec adresses !
+📅 Seeding des réservations... (DÉSACTIVÉ temporairement)
+   ❌ Erreur lors du seeding des réservations: Lazy Loading problem - session Hibernate non disponible
+2026-01-19T21:16:37.803Z  INFO 728857 --- [sett_back] [nio-8099-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-19T21:16:37.803Z  INFO 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-19T21:16:37.804Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2026-01-19T21:16:37.804Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2026-01-19T21:16:37.806Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@7a2d4954
+2026-01-19T21:16:37.807Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@3ce704d6
+2026-01-19T21:16:37.807Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2026-01-19T21:16:37.808Z  INFO 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-01-19T21:16:37.819Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /api/auth/se-connecter-creer
+2026-01-19T21:16:37.830Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:16:37.832Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /api/auth/se-connecter-creer
+2026-01-19T21:16:37.835Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/se-connecter-creer", parameters={}
+2026-01-19T21:16:37.840Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurAuthentification#demarrerAuthentification(RequeteInitAuthentification)
+2026-01-19T21:16:37.892Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RequeteInitAuthentification(identifiant=+221772002022)]
+🔐 OTP généré: 625347 pour +221772002022
+📤 Envoi d'OTP - Type: INSCRIPTION, Destinataire: +22177***022, Via: SMS, Service: Console (Développement)
+📱 [CONSOLE SMS] Envoi simulé vers: +22177***022
+📱 [CONSOLE SMS] Message: Bienvenue sur Sett Services !
+
+Votre code de vérification est : 625347
+
+Ce code expire dans 5 minutes.
+📱 [CONSOLE SMS] Status: ✅ Simulé avec succès
+✅ OTP envoyé avec succès
+2026-01-19T21:16:39.116Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'text/plain', given [*/*] and supported [text/plain, */*, application/json, application/*+json, application/yaml]
+2026-01-19T21:16:39.118Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing ["OTP envoyé pour créer votre nouveau compte"]
+2026-01-19T21:16:39.138Z DEBUG 728857 --- [sett_back] [nio-8099-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:40.167Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /api/auth/login
+2026-01-19T21:16:40.168Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:16:40.168Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /api/auth/login
+2026-01-19T21:16:40.169Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/login", parameters={}
+2026-01-19T21:16:40.169Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurAuthentification#authentifier(RequeteAuthentification)
+2026-01-19T21:16:40.174Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RequeteAuthentification(identifiant=+221772002022, codeOtp=625347)]
+✅ Nouvel utilisateur créé automatiquement: user364349@temp.sett.sn (CLIENT)
+2026-01-19T21:16:42.401Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:42.404Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ReponseAuthentification(token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMzY0MzQ5QHRlbXAuc2V0dC5zbiIsImlhd (truncated)...]
+2026-01-19T21:16:42.430Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:42.451Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /api/auth/refresh?refreshToken=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMzY0MzQ5QHRlbXAuc2V0dC5zbiIsImlhdCI6MTc2ODg1NzQwMSwiZXhwIjoxNzY5NDYyMjAxfQ.WldI5pHtbazezn6ivYEW2IbwXwUmsQRFtoS_EeX-REc
+2026-01-19T21:16:42.451Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:16:42.451Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.security.web.FilterChainProxy        : Secured POST /api/auth/refresh?refreshToken=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMzY0MzQ5QHRlbXAuc2V0dC5zbiIsImlhdCI6MTc2ODg1NzQwMSwiZXhwIjoxNzY5NDYyMjAxfQ.WldI5pHtbazezn6ivYEW2IbwXwUmsQRFtoS_EeX-REc
+2026-01-19T21:16:42.452Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/refresh?refreshToken=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMzY0MzQ5QHRlbXAuc2V0dC5zbiIsImlhdCI6MTc2ODg1NzQwMSwiZXhwIjoxNzY5NDYyMjAxfQ.WldI5pHtbazezn6ivYEW2IbwXwUmsQRFtoS_EeX-REc", parameters={masked}
+2026-01-19T21:16:42.453Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurAuthentification#rafraichirToken(String)
+2026-01-19T21:16:42.999Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:43.000Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ReponseAuthentification(token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMzY0MzQ5QHRlbXAuc2V0dC5zbiIsImlhd (truncated)...]
+2026-01-19T21:16:43.002Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:43.019Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.security.web.FilterChainProxy        : Securing POST /api/auth/se-connecter-creer
+2026-01-19T21:16:43.020Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:16:43.020Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.security.web.FilterChainProxy        : Secured POST /api/auth/se-connecter-creer
+2026-01-19T21:16:43.020Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/se-connecter-creer", parameters={}
+2026-01-19T21:16:43.020Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurAuthentification#demarrerAuthentification(RequeteInitAuthentification)
+2026-01-19T21:16:43.021Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RequeteInitAuthentification(identifiant=+221771234567)]
+🔐 OTP généré: 255385 pour +221771234567
+📤 Envoi d'OTP - Type: CONNEXION, Destinataire: +22177***567, Via: SMS, Service: Console (Développement)
+📱 [CONSOLE SMS] Envoi simulé vers: +22177***567
+📱 [CONSOLE SMS] Message: Sett Services - Connexion
+
+Votre code de vérification est : 255385
+
+Ce code expire dans 5 minutes.
+📱 [CONSOLE SMS] Status: ✅ Simulé avec succès
+✅ OTP envoyé avec succès
+2026-01-19T21:16:43.659Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'text/plain', given [*/*] and supported [text/plain, */*, application/json, application/*+json, application/yaml]
+2026-01-19T21:16:43.660Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing ["OTP envoyé pour connexion à votre compte existant"]
+2026-01-19T21:16:43.662Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:44.684Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.security.web.FilterChainProxy        : Securing POST /api/auth/login
+2026-01-19T21:16:44.685Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:16:44.685Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.security.web.FilterChainProxy        : Secured POST /api/auth/login
+2026-01-19T21:16:44.685Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/login", parameters={}
+2026-01-19T21:16:44.685Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurAuthentification#authentifier(RequeteAuthentification)
+2026-01-19T21:16:44.686Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RequeteAuthentification(identifiant=+221771234567, codeOtp=255385)]
+✅ Rôle CLIENT assigné à l'utilisateur existant: test@example.com
+2026-01-19T21:16:47.256Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:47.256Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ReponseAuthentification(token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwiaWF0IjoxNzY4O (truncated)...]
+2026-01-19T21:16:47.259Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:47.292Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/clients/profile
+2026-01-19T21:16:48.288Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/clients/profile
+2026-01-19T21:16:48.289Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.web.servlet.DispatcherServlet        : GET "/api/clients/profile", parameters={}
+2026-01-19T21:16:48.289Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurClient#getProfile()
+2026-01-19T21:16:48.292Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.getProfile(); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:48.304Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] horizationManagerBeforeMethodInterceptor : Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.getProfile(); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:49.105Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:49.114Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ReponseClient(id=21c2c61c-3083-445f-b8e0-77e0ac431f26, nomComplet=Utilisateur, email=user364349@temp (truncated)...]
+2026-01-19T21:16:49.119Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:49.134Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] o.s.security.web.FilterChainProxy        : Securing PUT /api/clients/profile
+2026-01-19T21:16:50.226Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] o.s.security.web.FilterChainProxy        : Secured PUT /api/clients/profile
+2026-01-19T21:16:50.227Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] o.s.web.servlet.DispatcherServlet        : PUT "/api/clients/profile", parameters={}
+2026-01-19T21:16:50.227Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurClient#updateProfile(RequeteModificationProfilClient)
+2026-01-19T21:16:50.252Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RequeteModificationProfilClient(nomComplet=Client Test Modifié, email=null, numeroTelephone=+2217720 (truncated)...]
+2026-01-19T21:16:50.259Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.updateProfile(malick.devweb.sett_back.dto.requetes.RequeteModificationProfilClient); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:50.260Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] horizationManagerBeforeMethodInterceptor : Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.updateProfile(malick.devweb.sett_back.dto.requetes.RequeteModificationProfilClient); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:51.761Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:51.762Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ReponseClient(id=21c2c61c-3083-445f-b8e0-77e0ac431f26, nomComplet=Client Test Modifié, email=user364 (truncated)...]
+2026-01-19T21:16:51.765Z DEBUG 728857 --- [sett_back] [nio-8099-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:51.783Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/clients/adresses
+2026-01-19T21:16:52.786Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/clients/adresses
+2026-01-19T21:16:52.786Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.web.servlet.DispatcherServlet        : GET "/api/clients/adresses", parameters={}
+2026-01-19T21:16:52.787Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurClient#getMyAddresses()
+2026-01-19T21:16:52.787Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.getMyAddresses(); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:52.789Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] horizationManagerBeforeMethodInterceptor : Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.getMyAddresses(); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:53.649Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:53.649Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[]]
+2026-01-19T21:16:53.651Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:53.661Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /api/clients/adresses
+2026-01-19T21:16:54.321Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /api/clients/adresses
+2026-01-19T21:16:54.322Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/api/clients/adresses", parameters={}
+2026-01-19T21:16:54.322Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurClient#addMyAddress(RequeteAjoutAdresse)
+2026-01-19T21:16:54.343Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RequeteAjoutAdresse(libelle=Maison Test, latitude=14.6937, longitude=-17.4441, details=Près du march (truncated)...]
+2026-01-19T21:16:54.354Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.addMyAddress(malick.devweb.sett_back.dto.requetes.RequeteAjoutAdresse); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:54.354Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] horizationManagerBeforeMethodInterceptor : Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurClient.addMyAddress(malick.devweb.sett_back.dto.requetes.RequeteAjoutAdresse); target is of class [malick.devweb.sett_back.controller.ControleurClient]
+2026-01-19T21:16:55.658Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:55.663Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ReponseAdresse(id=null, libelle=Maison Test, latitude=14.6937, longitude=-17.4441, details=Près du m (truncated)...]
+2026-01-19T21:16:55.668Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 201 CREATED
+2026-01-19T21:16:55.692Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /api/reservations
+2026-01-19T21:16:56.678Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.security.web.FilterChainProxy        : Secured POST /api/reservations
+2026-01-19T21:16:56.679Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.web.servlet.DispatcherServlet        : POST "/api/reservations", parameters={}
+2026-01-19T21:16:56.679Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurReservation#createReservation(RequeteCreationReservation)
+2026-01-19T21:16:56.693Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RequeteCreationReservation(clientId=21c2c61c-3083-445f-b8e0-77e0ac431f26, serviceId=1, datePlanifiee (truncated)...]
+2026-01-19T21:16:56.695Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurReservation.createReservation(malick.devweb.sett_back.dto.requetes.RequeteCreationReservation); target is of class [malick.devweb.sett_back.controller.ControleurReservation]
+2026-01-19T21:16:56.696Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] horizationManagerBeforeMethodInterceptor : Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurReservation.createReservation(malick.devweb.sett_back.dto.requetes.RequeteCreationReservation); target is of class [malick.devweb.sett_back.controller.ControleurReservation]
+2026-01-19T21:16:58.022Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:58.030Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [ReponseReservation(id=78c0100a-68b4-41be-b269-e39c865c952a, numeroReservation=RES1768857417497, clie (truncated)...]
+2026-01-19T21:16:58.038Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 201 CREATED
+2026-01-19T21:16:58.053Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/services/1/options
+2026-01-19T21:16:58.928Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/services/1/options
+2026-01-19T21:16:58.929Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.web.servlet.DispatcherServlet        : GET "/api/services/1/options", parameters={}
+2026-01-19T21:16:58.930Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurOptionService#getOptionsByService(Long)
+2026-01-19T21:16:59.543Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:59.550Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[ReponseOptionService(id=2, identifiant=archives, nom=Nettoyage archives, description=Dépoussiérage  (truncated)...]
+2026-01-19T21:16:59.555Z DEBUG 728857 --- [sett_back] [nio-8099-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:59.569Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/payments/methods
+2026-01-19T21:16:59.570Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:16:59.570Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/payments/methods
+2026-01-19T21:16:59.570Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] o.s.web.servlet.DispatcherServlet        : GET "/api/payments/methods", parameters={}
+2026-01-19T21:16:59.570Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurPaiement#getMethodesPaiement()
+2026-01-19T21:16:59.573Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:16:59.574Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[ReponseMethodePaiement(code=ORANGE_MONEY, nom=Orange Money, frais=500, montantMin=1000, montantMax= (truncated)...]
+2026-01-19T21:16:59.578Z DEBUG 728857 --- [sett_back] [nio-8099-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:16:59.594Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/payments/history?page=0&size=10
+2026-01-19T21:17:00.464Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/payments/history?page=0&size=10
+2026-01-19T21:17:00.466Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.web.servlet.DispatcherServlet        : GET "/api/payments/history?page=0&size=10", parameters={masked}
+2026-01-19T21:17:00.467Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurPaiement#getHistoriquePaiements(int, int, String, Authentication)
+2026-01-19T21:17:00.471Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurPaiement.getHistoriquePaiements(int,int,java.lang.String,org.springframework.security.core.Authentication); target is of class [malick.devweb.sett_back.controller.ControleurPaiement]
+2026-01-19T21:17:00.473Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] horizationManagerBeforeMethodInterceptor : Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurPaiement.getHistoriquePaiements(int,int,java.lang.String,org.springframework.security.core.Authentication); target is of class [malick.devweb.sett_back.controller.ControleurPaiement]
+2026-01-19T21:17:00.883Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:17:00.883Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [Page 1 of 0 containing UNKNOWN instances]
+2026-01-19T21:17:00.885Z  WARN 728857 --- [sett_back] [nio-8099-exec-8] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-01-19T21:17:00.893Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:17:00.907Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/payments/stats/daily
+2026-01-19T21:17:01.798Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/payments/stats/daily
+2026-01-19T21:17:01.798Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.web.servlet.DispatcherServlet        : GET "/api/payments/stats/daily", parameters={}
+2026-01-19T21:17:01.799Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurPaiement#getStatsJournalieres()
+2026-01-19T21:17:01.800Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurPaiement.getStatsJournalieres(); target is of class [malick.devweb.sett_back.controller.ControleurPaiement]
+2026-01-19T21:17:01.804Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] horizationManagerBeforeMethodInterceptor : Failed to authorize ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurPaiement.getStatsJournalieres(); target is of class [malick.devweb.sett_back.controller.ControleurPaiement] with authorization manager org.springframework.security.authorization.method.PreAuthorizeAuthorizationManager@7e56faad and result ExpressionAuthorizationDecision [granted=false, expressionAttribute=hasRole('ADMIN')]
+2026-01-19T21:17:01.807Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.web.servlet.DispatcherServlet        : Failed to complete request: org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+2026-01-19T21:17:01.807Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.s.w.access.AccessDeniedHandlerImpl   : Responding with 403 status code
+2026-01-19T21:17:01.811Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /error
+2026-01-19T21:17:01.812Z DEBUG 728857 --- [sett_back] [io-8099-exec-10] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:17:01.830Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/parameters
+2026-01-19T21:17:02.719Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/parameters
+2026-01-19T21:17:02.719Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.web.servlet.DispatcherServlet        : GET "/api/parameters", parameters={}
+2026-01-19T21:17:02.720Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurParametre#getAllParameters()
+2026-01-19T21:17:02.721Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurParametre.getAllParameters(); target is of class [malick.devweb.sett_back.controller.ControleurParametre]
+2026-01-19T21:17:02.722Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] horizationManagerBeforeMethodInterceptor : Failed to authorize ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurParametre.getAllParameters(); target is of class [malick.devweb.sett_back.controller.ControleurParametre] with authorization manager org.springframework.security.authorization.method.PreAuthorizeAuthorizationManager@7e56faad and result ExpressionAuthorizationDecision [granted=false, expressionAttribute=hasRole('ADMIN')]
+2026-01-19T21:17:02.723Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.web.servlet.DispatcherServlet        : Failed to complete request: org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+2026-01-19T21:17:02.724Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.s.w.access.AccessDeniedHandlerImpl   : Responding with 403 status code
+2026-01-19T21:17:02.724Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /error
+2026-01-19T21:17:02.725Z DEBUG 728857 --- [sett_back] [nio-8099-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:17:02.743Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/admins?page=0&size=10
+2026-01-19T21:17:03.632Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/admins?page=0&size=10
+2026-01-19T21:17:03.632Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.web.servlet.DispatcherServlet        : GET "/api/admins?page=0&size=10", parameters={masked}
+2026-01-19T21:17:03.633Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurAdmin#getAllAdmins(int, int, String, Pageable)
+2026-01-19T21:17:03.638Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurAdmin.getAllAdmins(int,int,java.lang.String,org.springframework.data.domain.Pageable); target is of class [malick.devweb.sett_back.controller.ControleurAdmin]
+2026-01-19T21:17:03.639Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] horizationManagerBeforeMethodInterceptor : Failed to authorize ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurAdmin.getAllAdmins(int,int,java.lang.String,org.springframework.data.domain.Pageable); target is of class [malick.devweb.sett_back.controller.ControleurAdmin] with authorization manager org.springframework.security.authorization.method.PreAuthorizeAuthorizationManager@7e56faad and result ExpressionAuthorizationDecision [granted=false, expressionAttribute=hasRole('ADMIN')]
+2026-01-19T21:17:03.639Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.web.servlet.DispatcherServlet        : Failed to complete request: org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+2026-01-19T21:17:03.640Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.s.w.access.AccessDeniedHandlerImpl   : Responding with 403 status code
+2026-01-19T21:17:03.640Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /error?page=0&size=10
+2026-01-19T21:17:03.641Z DEBUG 728857 --- [sett_back] [nio-8099-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:17:03.660Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/payments/pending
+2026-01-19T21:17:04.663Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/payments/pending
+2026-01-19T21:17:04.664Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.web.servlet.DispatcherServlet        : GET "/api/payments/pending", parameters={}
+2026-01-19T21:17:04.665Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurPaiement#getPaiementsEnAttente()
+2026-01-19T21:17:04.666Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] horizationManagerBeforeMethodInterceptor : Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurPaiement.getPaiementsEnAttente(); target is of class [malick.devweb.sett_back.controller.ControleurPaiement]
+2026-01-19T21:17:04.667Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] horizationManagerBeforeMethodInterceptor : Failed to authorize ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity malick.devweb.sett_back.controller.ControleurPaiement.getPaiementsEnAttente(); target is of class [malick.devweb.sett_back.controller.ControleurPaiement] with authorization manager org.springframework.security.authorization.method.PreAuthorizeAuthorizationManager@7e56faad and result ExpressionAuthorizationDecision [granted=false, expressionAttribute=hasRole('ADMIN')]
+2026-01-19T21:17:04.668Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.web.servlet.DispatcherServlet        : Failed to complete request: org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+2026-01-19T21:17:04.669Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.s.w.access.AccessDeniedHandlerImpl   : Responding with 403 status code
+2026-01-19T21:17:04.670Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /error
+2026-01-19T21:17:04.670Z DEBUG 728857 --- [sett_back] [nio-8099-exec-5] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:17:04.691Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/promotions?page=0&size=10
+2026-01-19T21:17:04.691Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-01-19T21:17:04.691Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/promotions?page=0&size=10
+2026-01-19T21:17:04.692Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.web.servlet.DispatcherServlet        : GET "/api/promotions?page=0&size=10", parameters={masked}
+2026-01-19T21:17:04.692Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to malick.devweb.sett_back.controller.ControleurPromotion#getAllPromotions(int, int, Pageable)
+2026-01-19T21:17:04.695Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-01-19T21:17:04.695Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [Page 1 of 0 containing UNKNOWN instances]
+2026-01-19T21:17:04.697Z DEBUG 728857 --- [sett_back] [nio-8099-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-01-19T21:19:36.864Z  INFO 728857 --- [sett_back] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-19T21:19:36.868Z  INFO 728857 --- [sett_back] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-01-19T21:19:36.876Z  INFO 728857 --- [sett_back] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-19T21:19:44.959Z  INFO 728857 --- [sett_back] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-19T21:20:01.355Z  WARN 728857 --- [sett_back] [ionShutdownHook] com.zaxxer.hikari.pool.HikariPool        : Timed-out waiting for close connection executor to shutdown

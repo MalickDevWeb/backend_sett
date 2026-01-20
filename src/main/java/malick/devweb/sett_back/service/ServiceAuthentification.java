@@ -71,10 +71,20 @@ public class ServiceAuthentification {
   private Optional<UtilisateurAbstrait> findUtilisateurByIdentifiant(String identifiant) {
     // Vérifier si c'est un email (contient @)
     if (identifiant.contains("@")) {
-      return utilisateurRepository.findByEmail(identifiant);
+      Optional<UtilisateurAbstrait> user = utilisateurRepository.findByEmail(identifiant);
+      if (user.isPresent()) {
+        return user;
+      }
+      // Vérifier aussi dans les admins (pour les emails admin)
+      return adminRepository.findByEmail(identifiant).map(admin -> admin);
     } else {
       // Sinon, c'est un numéro de téléphone
-      return utilisateurRepository.findByNumeroTelephone(identifiant);
+      Optional<UtilisateurAbstrait> user = utilisateurRepository.findByNumeroTelephone(identifiant);
+      if (user.isPresent()) {
+        return user;
+      }
+      // Vérifier aussi dans les admins (pour les numéros admin)
+      return adminRepository.findByNumeroTelephone(identifiant).map(admin -> admin);
     }
   }
 
@@ -233,7 +243,8 @@ public class ServiceAuthentification {
     UtilisateurAbstrait utilisateur;
 
     if (!utilisateurOpt.isPresent()) {
-      // Utilisateur n'existe pas : créer automatiquement un utilisateur (client ou admin)
+      // Utilisateur n'existe pas : créer automatiquement un utilisateur (client ou
+      // admin)
       // Déterminer le numéro de téléphone comme dans initialiserAuthentification
       String numeroTelephone;
       if (requete.getIdentifiant().contains("@")) {
@@ -246,7 +257,8 @@ public class ServiceAuthentification {
         numeroTelephone = requete.getIdentifiant();
       }
       utilisateur = creerUtilisateurAutomatiquement(requete.getIdentifiant(), numeroTelephone);
-      System.out.println("✅ Nouvel utilisateur créé automatiquement: " + utilisateur.getEmail() + " (" + utilisateur.getTypeUtilisateur() + ")");
+      System.out.println("✅ Nouvel utilisateur créé automatiquement: " + utilisateur.getEmail() + " ("
+          + utilisateur.getTypeUtilisateur() + ")");
     } else {
       utilisateur = utilisateurOpt.get();
       // Assigner un rôle par défaut si l'utilisateur n'en a pas

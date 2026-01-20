@@ -1,6 +1,7 @@
 package malick.devweb.sett_back.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 
@@ -11,6 +12,7 @@ import malick.devweb.sett_back.entity.enums.TypeReduction;
 @Entity
 @Table(name = "promotions")
 @Getter
+@Setter
 @NoArgsConstructor // OBLIGATOIRE pour JPA
 @AllArgsConstructor
 public class Promotion {

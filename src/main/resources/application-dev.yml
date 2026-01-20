@@ -1,11 +1,9 @@
 spring:
   datasource:
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
-    username: ${DB_USER}
-    password: ${DB_PASSWORD}
+    url: jdbc:postgresql://ep-noisy-block-ahfxi1yj.c-3.us-east-1.aws.neon.tech/sett_db?user=neondb_owner&password=npg_IRW0OBCrpY1w&sslmode=require&channelBinding=require
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: create
       show-sql: true
   devtools:
     restart:
@@ -18,7 +16,7 @@ spring:
       refresh-expiration-ms: 604800000 # 7 jours
 
 server:
-  port: 8099
+  port: 8100
 
 app:
   seeding:

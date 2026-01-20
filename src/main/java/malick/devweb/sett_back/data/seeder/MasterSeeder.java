@@ -2,6 +2,7 @@ package malick.devweb.sett_back.data.seeder;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import malick.devweb.sett_back.data.factory.AdresseFactory;
@@ -37,6 +38,8 @@ public class MasterSeeder implements CommandLineRunner {
   private final NotificationRepository notificationRepository;
   private final PromotionRepository promotionRepository;
   private final OTPRepository otpRepository;
+  private final RoleUtilisateurRepository roleRepository;
+  private final PasswordEncoder passwordEncoder;
 
   public MasterSeeder(
       ParametreRepository parametreRepository,
@@ -48,7 +51,9 @@ public class MasterSeeder implements CommandLineRunner {
       PaiementRepository paiementRepository,
       NotificationRepository notificationRepository,
       PromotionRepository promotionRepository,
-      OTPRepository otpRepository) {
+      OTPRepository otpRepository,
+      RoleUtilisateurRepository roleRepository,
+      PasswordEncoder passwordEncoder) {
     this.parametreRepository = parametreRepository;
     this.adminRepository = adminRepository;
     this.agentRepository = agentRepository;
@@ -59,6 +64,8 @@ public class MasterSeeder implements CommandLineRunner {
     this.notificationRepository = notificationRepository;
     this.promotionRepository = promotionRepository;
     this.otpRepository = otpRepository;
+    this.roleRepository = roleRepository;
+    this.passwordEncoder = passwordEncoder;
   }
 
   @Override
@@ -67,68 +74,68 @@ public class MasterSeeder implements CommandLineRunner {
 
     // 1. Paramètres système (pas de dépendances)
     // if (parametreRepository.count() == 0) {
-    //   System.out.println("📋 Seeding des paramètres système...");
-    //   seedParametres();
+    // System.out.println("📋 Seeding des paramètres système...");
+    // seedParametres();
     // }
 
     // 2. Administrateurs (pas de dépendances)
-    // if (adminRepository.count() == 0) {
-    //   System.out.println("👨‍💼 Seeding des administrateurs...");
-    //   seedAdmins();
-    // }
+    if (adminRepository.count() == 0) {
+      System.out.println("👨‍💼 Seeding des administrateurs...");
+      seedAdmins();
+    }
 
     // 3. Agents (pas de dépendances)
     // if (agentRepository.count() == 0) {
-    //   System.out.println("👷 Seeding des agents...");
-    //   seedAgents();
+    // System.out.println("👷 Seeding des agents...");
+    // seedAgents();
     // }
 
     // 4. Clients avec adresses (pas de dépendances)
     // if (clientRepository.count() == 0) {
-    //   System.out.println("👥 Seeding des clients avec adresses...");
-    //   seedClients();
+    // System.out.println("👥 Seeding des clients avec adresses...");
+    // seedClients();
     // } else {
-      // Toujours créer le client de test si nécessaire
-      creerClientTest(clientRepository);
+    // Toujours créer le client de test si nécessaire
+    creerClientTest(clientRepository);
     // }
 
     // 5. Services avec options (pas de dépendances)
     // if (serviceRepository.count() == 0) {
-    //   System.out.println("🛠️ Seeding des services avec options...");
-    //   seedServices();
+    // System.out.println("🛠️ Seeding des services avec options...");
+    // seedServices();
     // }
 
     // 6. Réservations (dépend de clients, services, agents)
     // if (reservationRepository.count() == 0) {
-    //   System.out.println("📅 Seeding des réservations...");
-    //   seedReservations();
+    // System.out.println("📅 Seeding des réservations...");
+    // seedReservations();
     // }
 
     // 7. Paiements (dépend de réservations)
     // if (paiementRepository.count() == 0) {
-    //   System.out.println("💳 Seeding des paiements...");
-    //   seedPaiements();
+    // System.out.println("💳 Seeding des paiements...");
+    // seedPaiements();
     // }
 
     // 8. Notifications (dépend de clients/réservations)
     // if (notificationRepository.count() == 0) {
-    //   System.out.println("📢 Seeding des notifications...");
-    //   seedNotifications();
+    // System.out.println("📢 Seeding des notifications...");
+    // seedNotifications();
     // }
 
     // 9. Promotions (pas de dépendances)
     // if (promotionRepository.count() == 0) {
-    //   System.out.println("🎉 Seeding des promotions...");
-    //   seedPromotions();
+    // System.out.println("🎉 Seeding des promotions...");
+    // seedPromotions();
     // }
 
     // 10. OTP (dépend de clients)
     // if (otpRepository.count() == 0) {
-    //   System.out.println("🔐 Seeding des OTP...");
-    //   seedOTP();
+    // System.out.println("🔐 Seeding des OTP...");
+    // seedOTP();
     // }
+    System.out.println("✅ Seeding maître terminé");
 
-    System.out.println("⏸️ Seeding maître mis en pause - Aucun seeding effectué");
     System.out.println("📊 Statistiques actuelles :");
     System.out.println("   - Paramètres : " + parametreRepository.count());
     System.out.println("   - Admins : " + adminRepository.count());
@@ -152,7 +159,7 @@ public class MasterSeeder implements CommandLineRunner {
 
   private void seedAdmins() {
     try {
-      new AdminSeeder(adminRepository).run();
+      new AdminSeeder(adminRepository, roleRepository, passwordEncoder).run();
     } catch (Exception e) {
       System.out.println("   ❌ Erreur lors du seeding des admins: " + e.getMessage());
     }

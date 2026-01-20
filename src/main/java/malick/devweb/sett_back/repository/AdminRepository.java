@@ -5,8 +5,15 @@ import org.springframework.stereotype.Repository;
 
 import malick.devweb.sett_back.entity.Admin;
 
+import java.util.Optional;
+
 @Repository
 public interface AdminRepository extends JpaRepository<Admin, Long> {
-    boolean existsByEmail(String email);
-    boolean existsByNumeroTelephone(String numeroTelephone);
+  Optional<Admin> findByEmail(String email);
+
+  Optional<Admin> findByNumeroTelephone(String numeroTelephone);
+
+  boolean existsByEmail(String email);
+
+  boolean existsByNumeroTelephone(String numeroTelephone);
 }

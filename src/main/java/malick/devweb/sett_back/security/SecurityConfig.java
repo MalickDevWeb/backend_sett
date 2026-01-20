@@ -71,6 +71,8 @@ public class SecurityConfig {
             .requestMatchers("/api/health").permitAll()
             .requestMatchers("/actuator/**").permitAll() // Health check
             .requestMatchers("/api/geographie/**").permitAll() // Géographie publique pour tests
+            .requestMatchers("/api/payments/methods").permitAll() // Méthodes de paiement publiques
+            .requestMatchers("/api/promotions").permitAll() // Promotions publiques
             .requestMatchers("/swagger-ui.html", "/swagger-ui/", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**",
                 "/webjars/**")
             .permitAll()
